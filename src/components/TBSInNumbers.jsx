@@ -15,14 +15,14 @@ function AnimatedCounter({ to, suffix = "" }) {
     if (isInView) {
       let startTimestamp = null;
       const duration = 2000;
-      
+
       const step = (timestamp) => {
         if (!startTimestamp) startTimestamp = timestamp;
         const progress = Math.min((timestamp - startTimestamp) / duration, 1);
         const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-        
+
         setCount(Math.floor(easeProgress * to));
-        
+
         if (progress < 1) {
           window.requestAnimationFrame(step);
         }
@@ -67,7 +67,7 @@ const CardBlock = ({ block }) => {
   return (
     <div className={`w-full h-full p-8 md:p-10 flex flex-col justify-between border-r border-b border-gray-200 group ${block.color} relative overflow-hidden transition-all duration-300 hover:shadow-xl`}>
       {/* Optional decorative background icon could go here */}
-      
+
       <div className="relative z-10">
         <h3 className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight ${block.countColor}`}>
           <AnimatedCounter to={block.countNum} suffix={block.suffix} />
@@ -83,15 +83,15 @@ const CardBlock = ({ block }) => {
       </div>
 
       {block.link && (
-        <Link 
+        <Link
           href={block.link}
           className={`relative z-10 flex items-center gap-2 font-bold text-sm uppercase tracking-wider mt-6 group/link w-max ${block.textColor}`}
         >
-          <span className="relative pb-1">
+          {/* <span className="relative pb-1">
             Read more
             <span className={`absolute left-0 bottom-0 w-full h-0.5 transition-transform duration-300 origin-left scale-x-100 group-hover/link:scale-x-0 ${block.color === 'bg-white' ? 'bg-[#ffc107]' : 'bg-white/50'}`} />
-          </span>
-          <ChevronRight size={18} className="transition-transform duration-300 group-hover/link:translate-x-1" />
+          </span> */}
+          {/* <ChevronRight size={18} className="transition-transform duration-300 group-hover/link:translate-x-1" /> */}
         </Link>
       )}
     </div>
@@ -180,7 +180,7 @@ export default function TBSInNumbers() {
       </div>
 
       {/* Scrollable Slider Container */}
-      <div 
+      <div
         ref={scrollRef}
         className="w-full relative z-10 px-4 md:px-10 overflow-x-auto overflow-y-hidden hide-scrollbar"
       >
@@ -191,7 +191,7 @@ export default function TBSInNumbers() {
               <div className="h-64 md:h-72 lg:h-80 border-t border-l border-gray-200">
                 <CardBlock block={col.top} />
               </div>
-              
+
               {/* Bottom Block */}
               <div className="h-64 md:h-72 lg:h-80 border-l border-gray-200">
                 <CardBlock block={col.bottom} />

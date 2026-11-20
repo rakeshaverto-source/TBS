@@ -137,7 +137,7 @@ export function BeyondHero({ hero, collage = [] }) {
             className="relative h-[340px] sm:h-[440px]"
           >
             <div className="absolute top-0 left-[4%] w-[58%] h-[62%]">
-              <Polaroid src={collage[0].src} alt={collage[0].caption} caption={collage[0].caption} rotate={-7} float={1} className="relative w-full h-full" />
+              <Polaroid src={collage[0].src} alt={collage[0].caption} rotate={-7} float={1} className="relative w-full h-full" />
             </div>
             <div className="absolute top-[8%] right-[2%] w-[48%] h-[50%]">
               <Polaroid src={collage[1].src} alt={collage[1].caption} caption={collage[1].caption} rotate={6} float={2} className="relative w-full h-full" />

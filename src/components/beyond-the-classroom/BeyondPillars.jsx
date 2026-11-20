@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Zap, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
+import { Zap, ChevronRight, CheckCircle2 } from "lucide-react";
 import { getIcon } from "@/lib/icons";
 
 export default function BeyondPillars({
@@ -157,25 +157,6 @@ export default function BeyondPillars({
                     ))}
                   </div>
                 </div>
-
-                {/* Metric & CTA Footer */}
-                <div className="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl sm:text-4xl font-black text-[#1e3a8a]">
-                      {pillars[activePillarTab].stat}
-                    </span>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider leading-snug max-w-37.5">
-                      {pillars[activePillarTab].statLabel}
-                    </span>
-                  </div>
-                  <a
-                    href="#olympiad-calendar"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs bg-[#1e3a8a] text-white hover:bg-blue-900 transition-all shadow-md shadow-blue-900/10 hover:-translate-y-0.5"
-                  >
-                    <span>Explore Session Calendar</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
               </div>
 
               {/* Right Pillar Visual Media Showcase */}
@@ -189,22 +170,6 @@ export default function BeyondPillars({
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     priority
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-black/20" />
-
-                  {/* Top Floating Badge */}
-                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-slate-800 shadow-md border border-white/60">
-                    {pillars[activePillarTab].badge}
-                  </div>
-
-                  {/* Bottom Caption Glass Box */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/60">
-                    <div className="text-[11px] font-extrabold text-[#1e3a8a] uppercase tracking-wider mb-0.5">
-                      Active Programme Module
-                    </div>
-                    <div className="text-sm font-bold text-slate-900 leading-snug">
-                      {pillars[activePillarTab].subtitle}
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>

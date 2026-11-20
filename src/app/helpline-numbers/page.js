@@ -1,14 +1,12 @@
 import Link from "next/link";
 import InfoHero from "@/components/info/InfoHero";
 import CampusCards from "@/components/info/CampusCards";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Admission Helpline Numbers | The Bharat School, Panchkula",
-  description:
-    "Admission helpline numbers, email and maps for The Bharat School, Sector 12 and Tinkerbelle (junior branch), Sector 8, Panchkula.",
-  path: "/helpline-numbers",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/helpline-numbers");
+}
 
 export default function HelplinePage() {
   return (

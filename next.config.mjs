@@ -27,6 +27,8 @@ const nextConfig = {
       { source: "/core-curriculum/booklist-2026-27", destination: "/core-curriculum#booklist-session", permanent: true },
       { source: "/thank-you", destination: "/contact-us", permanent: true },
       { source: "/test", destination: "/", permanent: true },
+      // "Why Families Stay" page was removed (Nov 2026)
+      { source: "/why-families-stay", destination: "/", permanent: true },
       { source: "/category/:slug*", destination: "/blogs", permanent: true },
       { source: "/author/:slug*", destination: "/blogs", permanent: true },
       { source: "/feed", destination: "/blogs", permanent: true },

@@ -23,7 +23,9 @@ import { useContent, addSubmission } from "@/lib/content/store";
 const PAGE_SIZE = 12;
 
 export default function BlogsPage() {
-  const { posts: blogsData, categories } = useContent("blogs");
+  const { posts: allPosts, categories } = useContent("blogs");
+  // draft posts stay hidden until they are published in the admin
+  const blogsData = useMemo(() => allPosts.filter((p) => !p.draft), [allPosts]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -149,11 +151,11 @@ export default function BlogsPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#1e3a8a] hover:text-red-600 transition-colors leading-snug mb-4">
+                  <h2 title={featuredPost.title} className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#1e3a8a] hover:text-red-600 transition-colors leading-snug mb-4 line-clamp-2">
                     <Link href={`/blogs/${featuredPost.slug}`}>{featuredPost.title}</Link>
                   </h2>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 line-clamp-3">
                     {featuredPost.excerpt}
                   </p>
                 </div>
@@ -276,7 +278,7 @@ export default function BlogsPage() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug mb-3">
+                    <h3 title={blog.title} className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug mb-3 line-clamp-2">
                       {/* the link's ::after covers the whole card, so the full card is clickable */}
                       <Link href={`/blogs/${blog.slug}`} className="after:absolute after:inset-0 after:content-['']">
                         {blog.title}

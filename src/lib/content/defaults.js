@@ -7,15 +7,18 @@ import { beyondAcademicsData } from "@/components/beyond-academics/beyondAcademi
 import { olympiadsData, pillarsData } from "@/components/beyond-the-classroom/beyondData";
 import { coreCurriculumData } from "@/components/core-curriculum/coreCurriculumData";
 import booksData from "@/components/core-curriculum/curriculumBooksData.json";
+import { normalizeBooklist } from "./booklist";
+import { SEO_PAGES } from "./seoPages";
 import { TIMELINE, TABS, statsData, results, testimonials, previewItems } from "@/data/homeData";
 import { PLANS, NOT_CHARGED, CONCESSIONS, CAMPUSES, GRADES, SLOTS, TOUR_HIGHLIGHTS } from "@/data/admissionsExtraData";
 import { blogsData, categories } from "@/data/blogsData";
-import { openings } from "@/data/careersData";
-import { testimonials as familyTestimonials, trustPillars } from "@/data/whyFamiliesData";
+import { openings, careersPage } from "@/data/careersData";
 import { siteData } from "@/data/siteData";
+import { FAQ, DOCUMENTS, CBSE_RESULTS, DISTINCTION, SPORTS_STAR, SPORTS_ACHIEVERS } from "@/data/schoolInfoData";
 
 export const DEFAULT_CONTENT = {
   site: siteData,
+  seo: SEO_PAGES,
   home: {
     timeline: TIMELINE,
     difference: TABS,
@@ -31,17 +34,63 @@ export const DEFAULT_CONTENT = {
     tour: { campuses: CAMPUSES, grades: GRADES, slots: SLOTS, highlights: TOUR_HIGHLIGHTS },
   },
   coreCurriculum: coreCurriculumData,
-  booklist: booksData,
+  booklist: normalizeBooklist(booksData),
   beyondAcademics: beyondAcademicsData,
   beyondClassroom: { pillars: pillarsData, olympiads: olympiadsData },
   blogs: { categories, posts: blogsData },
-  careers: { openings },
-  whyFamilies: { testimonials: familyTestimonials, trustPillars },
+  careers: {
+    hero: careersPage.hero,
+    pillars: careersPage.pillars,
+    openingsSection: careersPage.openingsSection,
+    openings,
+    facultyBanner: careersPage.facultyBanner,
+    resume: careersPage.resume,
+  },
+  faq: {
+    hero: { eyebrow: "", title: "Frequently Asked", highlight: "Questions", text: FAQ.title },
+    items: FAQ.items.map((f) => ({ category: f.c || "", question: f.q, answer: f.a })),
+    cta: {
+      text: "Still have a question? Our front desk will get back to you within 24 working hours.",
+      buttonLabel: "Contact Us",
+      buttonLink: "/contact-us",
+      secondaryLabel: "External Exams (PDF)",
+      secondaryLink: DOCUMENTS.externalExams.file,
+    },
+  },
+  achievements: {
+    hero: {
+      eyebrow: "CBSE Results & Sports",
+      title: "Our",
+      highlight: "Achievements",
+      text: "Year after year our students shine in CBSE board examinations and on the sports field.",
+    },
+    cbse: {
+      heading: "CBSE Results",
+      // every topper carries a stream field so newly added toppers show it in the admin
+      groups: CBSE_RESULTS.map((g) => ({
+        title: g.title,
+        toppers: g.toppers.map((t) => ({ name: t.name, score: t.score, stream: t.stream || "", photo: t.photo })),
+      })),
+    },
+    distinction: {
+      heading: "100% Distinction",
+      text: "Students who scored a perfect 100 in their CBSE board examination.",
+      subjects: DISTINCTION,
+    },
+    sports: {
+      heading: "Sports Achievement",
+      star: SPORTS_STAR,
+      achievers: SPORTS_ACHIEVERS,
+    },
+    // sections added by the admin ("Add new section"), shown after the ones above
+    extraSections: [],
+  },
 };
 
 // Sidebar metadata for the admin panel.
 export const SECTIONS = [
   { key: "site", label: "Site & Contact", page: "/" },
+  { key: "seo", label: "SEO (All Pages & Blogs)", page: "/" },
   { key: "home", label: "Home Page", page: "/" },
   { key: "about", label: "About Us", page: "/about" },
   { key: "admissions", label: "Admissions", page: "/admissions" },
@@ -51,5 +100,6 @@ export const SECTIONS = [
   { key: "beyondClassroom", label: "Beyond the Classroom", page: "/beyond-the-classroom" },
   { key: "blogs", label: "Blogs", page: "/blogs" },
   { key: "careers", label: "Careers", page: "/careers" },
-  { key: "whyFamilies", label: "Why Families Stay", page: "/why-families-stay" },
+  { key: "achievements", label: "Achievements", page: "/achievements" },
+  { key: "faq", label: "FAQ", page: "/faq" },
 ];

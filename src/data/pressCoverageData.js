@@ -111,17 +111,70 @@ const clippings = [
 
 // Date of a clipping: the date in a WhatsApp file name when there is one,
 // otherwise the month folder it was uploaded to (start of that month).
-function clippingTime(src) {
+export function getClippingMeta(src) {
+  let title = "Press Coverage";
+  const filename = src.split("/").pop().replace(/\.[^.]+$/, "");
+  if (/tribune/i.test(filename)) title = filename.replace(/-/g, " ");
+  else if (/bhaskar/i.test(filename)) title = filename.replace(/-/g, " ");
+  else if (/jagran/i.test(filename)) title = "Dainik Jagran";
+  else if (/desh-sevak/i.test(filename)) title = "Desh Sevak";
+  else if (/savera/i.test(filename)) title = "Dainik Savera";
+  else if (/sqay/i.test(filename)) title = "Sqay Championship";
+  else if (/chess/i.test(filename)) title = "Chess Championship";
+  else if (/world-scholars/i.test(filename)) title = "World Scholars Cup";
+  else if (/farewell/i.test(filename)) title = "Farewell News";
+  else if (/tinkerbelle/i.test(filename)) title = "Tinkerbelle News";
+
   const m = src.match(/WhatsApp-Image-(\d{4})-(\d{2})-(\d{2})-at-(\d{1,2})\.(\d{2})\.(\d{2})(?:-(AM|PM))?/);
   if (m) {
     let hour = Number(m[4]);
     if (m[7] === "PM" && hour < 12) hour += 12;
     if (m[7] === "AM" && hour === 12) hour = 0;
-    return Date.UTC(+m[1], +m[2] - 1, +m[3], hour, +m[5], +m[6]);
+    const time = Date.UTC(+m[1], +m[2] - 1, +m[3], hour, +m[5], +m[6]);
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    const dateFormatted = d.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+    return {
+      src,
+      title,
+      year: m[1],
+      timestamp: time,
+      dateFormatted
+    };
   }
+
   const folder = src.match(/uploads\/(\d{4})\/(\d{2})\//);
-  return folder ? Date.UTC(+folder[1], +folder[2] - 1, 1) : 0;
+  if (folder) {
+    const time = Date.UTC(+folder[1], +folder[2] - 1, 1);
+    const d = new Date(time);
+    const dateFormatted = d.toLocaleDateString("en-IN", {
+      month: "short",
+      year: "numeric"
+    });
+    return {
+      src,
+      title,
+      year: folder[1],
+      timestamp: time,
+      dateFormatted
+    };
+  }
+
+  return {
+    src,
+    title,
+    year: "2024",
+    timestamp: 0,
+    dateFormatted: "Archive"
+  };
 }
 
-// Newest first
-export const pressImages = [...clippings].sort((a, b) => clippingTime(b) - clippingTime(a));
+export const pressClippings = [...clippings]
+  .map(getClippingMeta)
+  .sort((a, b) => b.timestamp - a.timestamp);
+
+// Newest first (array of image paths for backward-compatibility)
+export const pressImages = pressClippings.map((c) => c.src);

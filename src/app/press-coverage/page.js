@@ -1,15 +1,12 @@
 import InfoHero from "@/components/info/InfoHero";
 import PressGallery from "@/components/info/PressGallery";
-import { pressImages } from "@/data/pressCoverageData";
-import { pageMetadata } from "@/lib/seo";
+import { pressImages, pressClippings } from "@/data/pressCoverageData";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Press Coverage | The Bharat School, Panchkula in the News",
-  description:
-    "Newspaper coverage of The Bharat School, Panchkula: student achievements, events, sports championships and school news in Tribune, Bhaskar, Jagran and more.",
-  path: "/press-coverage",
-  image: pressImages[0],
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/press-coverage");
+}
 
 export default function PressCoveragePage() {
   return (
@@ -23,7 +20,7 @@ export default function PressCoveragePage() {
       />
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <PressGallery images={pressImages} />
+          <PressGallery clippings={pressClippings} images={pressImages} />
         </div>
       </section>
     </div>

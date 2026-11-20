@@ -166,7 +166,8 @@ for (const [i, p] of posts.entries()) {
     tags: [...new Set(tags)],
     seo: {
       title: decode(seo.title || title),
-      description: decode(seo.description || stripTags(p.excerpt.rendered)),
+      // no Yoast description: fall back to a snippet-sized excerpt, not the whole article
+      description: decode(seo.description || "") || shorten(stripTags(p.excerpt.rendered), 160),
       ogImage: (seo.og_image?.[0]?.url && (await rehost(seo.og_image[0].url))) || cover || null,
       noindex: seo.robots?.index === "noindex",
     },

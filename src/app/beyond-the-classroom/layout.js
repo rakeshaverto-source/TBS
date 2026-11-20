@@ -1,11 +1,10 @@
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
 // The page itself is a client component, so its SEO metadata lives here.
-export const metadata = pageMetadata({
-  title: "Beyond the Classroom | Olympiads, Clubs & Sports at The Bharat School",
-  description: "Olympiads, competitions, clubs and sports at The Bharat School, Panchkula: how we prepare students to excel beyond the classroom.",
-  path: "/beyond-the-classroom",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/beyond-the-classroom");
+}
 
 export default function Layout({ children }) {
   return children;

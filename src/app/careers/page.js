@@ -20,9 +20,39 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import { useContent, addSubmission } from "@/lib/content/store";
+import { getIcon } from "@/lib/icons";
+
+const PILLAR_COLORS = ["bg-blue-100 text-[#1e3a8a]", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700"];
+
+/** Renders text with **double stars** around the highlighted words. */
+function Highlighted({ text = "" }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="text-yellow-300 font-bold not-italic font-sans">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
+function isExternal(link = "") {
+  return /^https?:\/\//i.test(link);
+}
 
 export default function CareersPage() {
-  const { openings } = useContent("careers");
+  const {
+    hero = {},
+    pillars = [],
+    openingsSection = {},
+    openings = [],
+    facultyBanner = {},
+    resume = {},
+  } = useContent("careers");
+  const careersEmail = resume.email || "careers@thebharatschool.com";
+  // closed jobs stay in the admin but are not shown here
+  const activeOpenings = openings.filter((r) => !r.closed);
   const [selectedRoleForModal, setSelectedRoleForModal] = useState(null);
   const [applicantName, setApplicantName] = useState("");
   const [applicantEmail, setApplicantEmail] = useState("");
@@ -68,59 +98,64 @@ export default function CareersPage() {
           </div>
 
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-yellow-300 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Academic & Administrative Recruitment 2027–28
-          </div>
+          {hero.eyebrow && (
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-yellow-300 mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              {hero.eyebrow}
+            </div>
+          )}
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6 text-white">
-            Teach the way you <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-200 via-yellow-300 to-amber-400 font-serif italic">
-              always wanted to.
-            </span>
+            {hero.title} <br className="hidden sm:block" />
+            {hero.highlight && (
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-200 via-yellow-300 to-amber-400 font-serif italic">
+                {hero.highlight}
+              </span>
+            )}
           </h1>
 
           {/* Hiring Philosophy Manifesto Box */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/15 backdrop-blur-md max-w-3xl mx-auto mb-10 shadow-2xl">
-            <p className="text-lg sm:text-2xl font-serif italic text-slate-100 leading-relaxed">
-              &ldquo;We hire for two things that can&apos;t always be trained:{" "}
-              <span className="text-yellow-300 font-bold not-italic font-sans">
-                real command of your subject
-              </span>
-              , and{" "}
-              <span className="text-yellow-300 font-bold not-italic font-sans">
-                genuine warmth with children
-              </span>
-              .&rdquo;
-            </p>
-          </div>
+          {hero.quote && (
+            <div className="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/15 backdrop-blur-md max-w-3xl mx-auto mb-10 shadow-2xl">
+              <p className="text-lg sm:text-2xl font-serif italic text-slate-100 leading-relaxed">
+                &ldquo;<Highlighted text={hero.quote} />&rdquo;
+              </p>
+            </div>
+          )}
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#openings"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm bg-red-600 hover:bg-red-500 text-white shadow-xl shadow-red-600/30 transition-all hover:-translate-y-0.5"
-            >
-              <span>View Current Openings</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="https://wa.me/919876155746?text=Hi%2C%20I%20am%20interested%20in%20career%20opportunities%20at%20The%20Bharat%20School"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Us</span>
-            </a>
-            <a
-              href="#visit"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/15 border border-white/20 text-white backdrop-blur-sm transition-all hover:-translate-y-0.5"
-            >
-              <Building2 className="w-4 h-4 text-yellow-400" />
-              <span>Book a Classroom Walk</span>
-            </a>
+            {hero.primaryButton?.label && (
+              <a
+                href={hero.primaryButton.link || "#openings"}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm bg-red-600 hover:bg-red-500 text-white shadow-xl shadow-red-600/30 transition-all hover:-translate-y-0.5"
+              >
+                <span>{hero.primaryButton.label}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            )}
+            {hero.whatsappButton?.label && hero.whatsappButton.link && (
+              <a
+                href={hero.whatsappButton.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{hero.whatsappButton.label}</span>
+              </a>
+            )}
+            {hero.secondaryButton?.label && hero.secondaryButton.link && (
+              <a
+                href={hero.secondaryButton.link}
+                {...(isExternal(hero.secondaryButton.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/15 border border-white/20 text-white backdrop-blur-sm transition-all hover:-translate-y-0.5"
+              >
+                <Building2 className="w-4 h-4 text-yellow-400" />
+                <span>{hero.secondaryButton.label}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -129,41 +164,18 @@ export default function CareersPage() {
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#1e3a8a] flex items-center justify-center mb-4">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">
-                Pedagogical Freedom
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                No rigid bureaucratic boxes. We give educators the autonomy to make ideas come alive and teach for deep conceptual understanding.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
-                <Heart className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">
-                Small Class Sizes
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Our student-teacher ratio ensures you know every single child by name, learning style, and personal curiosity.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">
-                Supportive Culture
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Air-conditioned smart classrooms, respectful academic leadership, and a warm family-like staff culture.
-              </p>
-            </div>
+            {pillars.map((p, i) => {
+              const Icon = getIcon(p.icon, GraduationCap);
+              return (
+                <div key={i} className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div className={`w-10 h-10 rounded-xl ${PILLAR_COLORS[i % PILLAR_COLORS.length]} flex items-center justify-center mb-4`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{p.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{p.description}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -173,22 +185,31 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Heading */}
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-red-600 block mb-2">
-              Active Opportunities
-            </span>
+            {openingsSection.eyebrow && (
+              <span className="text-xs font-bold uppercase tracking-widest text-red-600 block mb-2">
+                {openingsSection.eyebrow}
+              </span>
+            )}
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-3">
-              Current Openings
+              {openingsSection.title}
             </h2>
-            <p className="text-lg font-bold text-[#1e3a8a]">
-              If you have both, we have room for you.
-            </p>
+            {openingsSection.subtitle && (
+              <p className="text-lg font-bold text-[#1e3a8a]">{openingsSection.subtitle}</p>
+            )}
           </div>
 
           {/* Job Openings Stack */}
           <div className="space-y-6 mb-12">
-            {openings.map((role) => (
+            {activeOpenings.length === 0 && (
+              <div className="bg-white rounded-3xl p-8 border border-dashed border-slate-300 text-center">
+                <Briefcase className="w-8 h-8 text-slate-300 mx-auto mb-3" />
+                <p className="font-bold text-slate-800">No openings at the moment</p>
+                <p className="text-sm text-slate-500 mt-1">You can still send us your resume below and we will get in touch when a suitable role opens.</p>
+              </div>
+            )}
+            {activeOpenings.map((role, roleIdx) => (
               <div
-                key={role.id}
+                key={role.id || roleIdx}
                 className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 group"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
@@ -211,6 +232,19 @@ export default function CareersPage() {
                       <MapPin className="w-4 h-4 text-red-500 shrink-0" />
                       <span>{role.location}</span>
                     </div>
+
+                    {(role.experience || role.qualification || role.salary || role.lastDate) && (
+                      <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-slate-600">
+                        {role.experience && <span className="px-2.5 py-1 rounded-lg bg-slate-100">Experience: {role.experience}</span>}
+                        {role.qualification && <span className="px-2.5 py-1 rounded-lg bg-slate-100">Qualification: {role.qualification}</span>}
+                        {role.salary && <span className="px-2.5 py-1 rounded-lg bg-slate-100">Salary: {role.salary}</span>}
+                        {role.lastDate && (
+                          <span className="px-2.5 py-1 rounded-lg bg-red-50 text-red-700">
+                            Apply by {new Date(role.lastDate + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div className="shrink-0 flex items-center gap-3">
@@ -218,7 +252,7 @@ export default function CareersPage() {
                       onClick={() => handleApply(role)}
                       className="px-6 py-3 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-blue-900/15 flex items-center gap-2 hover:-translate-y-0.5"
                     >
-                      <span>Apply for this Role</span>
+                      <span>{openingsSection.applyButtonLabel || "Apply for this Role"}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -229,10 +263,12 @@ export default function CareersPage() {
                     <p className="text-sm text-slate-600 leading-relaxed">
                       {role.summary}
                     </p>
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700">
-                      <strong className="text-slate-900 block mb-1">Ideal Candidate:</strong>
-                      {role.idealFor}
-                    </div>
+                    {role.idealFor && (
+                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700">
+                        <strong className="text-slate-900 block mb-1">Ideal Candidate:</strong>
+                        {role.idealFor}
+                      </div>
+                    )}
                   </div>
 
                   <div className="lg:col-span-6 space-y-2">
@@ -240,7 +276,7 @@ export default function CareersPage() {
                       Key Responsibilities:
                     </h4>
                     <ul className="space-y-2">
-                      {role.responsibilities.map((resp, rIdx) => (
+                      {(role.responsibilities || []).map((resp, rIdx) => (
                         <li key={rIdx} className="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{resp}</span>
@@ -256,25 +292,26 @@ export default function CareersPage() {
           {/* Teaching Faculty Open Application Banner */}
           <div className="bg-linear-to-r from-[#0e1c45] to-[#1e3a8a] rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-mono uppercase tracking-widest text-yellow-300 font-bold">
-                Teaching Faculty Pool
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                Educators from Pre-Primary to Class 12
-              </h3>
-              <p className="text-sm text-slate-200 leading-relaxed">
-                Even if your exact subject isn&apos;t listed above, if you have real command of your discipline and genuine warmth with children, we want to hear from you.
-              </p>
+              {facultyBanner.eyebrow && (
+                <span className="text-xs font-mono uppercase tracking-widest text-yellow-300 font-bold">
+                  {facultyBanner.eyebrow}
+                </span>
+              )}
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">{facultyBanner.title}</h3>
+              {facultyBanner.text && <p className="text-sm text-slate-200 leading-relaxed">{facultyBanner.text}</p>}
             </div>
 
-            <div className="shrink-0 flex flex-wrap gap-3">
-              <a
-                href="mailto:careers@thebharatschool.com?subject=Faculty%20Application%20-%20The%20Bharat%20School"
-                className="px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-yellow-400 hover:bg-yellow-300 text-slate-950 transition-colors shadow-md"
-              >
-                Send Resume Directly
-              </a>
-            </div>
+            {facultyBanner.buttonLabel && (
+              <div className="shrink-0 flex flex-wrap gap-3">
+                <a
+                  href={facultyBanner.buttonLink || `mailto:${careersEmail}`}
+                  {...(isExternal(facultyBanner.buttonLink) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-yellow-400 hover:bg-yellow-300 text-slate-950 transition-colors shadow-md"
+                >
+                  {facultyBanner.buttonLabel}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -285,20 +322,16 @@ export default function CareersPage() {
           <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
             <Mail className="w-6 h-6" />
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
-            Send your resume to:
-          </h3>
+          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">{resume.title}</h3>
           <div className="my-4">
             <a
-              href="mailto:careers@thebharatschool.com"
-              className="inline-block text-xl sm:text-3xl font-mono font-black text-[#1e3a8a] hover:text-red-600 transition-colors underline decoration-blue-200 underline-offset-8"
+              href={`mailto:${careersEmail}`}
+              className="inline-block break-all text-xl sm:text-3xl font-mono font-black text-[#1e3a8a] hover:text-red-600 transition-colors underline decoration-blue-200 underline-offset-8"
             >
-              careers@thebharatschool.com
+              {careersEmail}
             </a>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-            Attach your updated CV and include the position you are applying for in the subject line.
-          </p>
+          {resume.note && <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">{resume.note}</p>}
         </div>
       </section>
 
@@ -397,7 +430,7 @@ export default function CareersPage() {
                   <Mail className="w-4 h-4 text-[#1e3a8a] shrink-0 mt-0.5" />
                   <span>
                     You can also email your CV directly to{" "}
-                    <strong className="text-slate-900">careers@thebharatschool.com</strong>
+                    <strong className="text-slate-900">{careersEmail}</strong>
                   </span>
                 </div>
 

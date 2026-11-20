@@ -97,7 +97,7 @@ function SeatCard({ item, index, ref }) {
 
         {/* Chair Map */}
         {count > 0 && (
-          <div className="grid grid-cols-6 gap-1.5 mb-6 p-3 rounded-2xl bg-white/5 border border-white/10">
+          <div className="grid grid-cols-6 gap-1.5 p-3 rounded-2xl bg-white/5 border border-white/10">
             {Array.from({ length: count }).map((_, i) => (
               <motion.span
                 key={i}
@@ -112,20 +112,6 @@ function SeatCard({ item, index, ref }) {
             ))}
           </div>
         )}
-
-        <a
-          href="#book-tour"
-          className="relative mt-auto inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-white text-[#0a1530] text-sm font-black overflow-hidden group-hover:bg-[#e1251b] group-hover:text-white transition-colors duration-300"
-        >
-          <motion.span
-            animate={{ x: ["-120%", "220%"] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.5, delay: index * 0.3 }}
-            className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12"
-          />
-          <Lock className="relative w-4 h-4" />
-          <span className="relative">Lock Seat</span>
-          <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" />
-        </a>
       </div>
     </motion.div>
   );
@@ -223,6 +209,29 @@ export default function AdmissionsSeats({ seats }) {
               <SeatCard key={item.grade} item={item} index={idx} />
             ))}
           </AnimatePresence>
+        </motion.div>
+
+        {/* Single Centralized Lock Seat Action Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12 flex justify-center"
+        >
+          <a
+            href="#book-tour"
+            className="relative inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-white text-[#0a1530] hover:bg-[#e1251b] hover:text-white text-base font-black shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden cursor-pointer"
+          >
+            <motion.span
+              animate={{ x: ["-120%", "220%"] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.5 }}
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12"
+            />
+            <Lock className="relative w-4 h-4" />
+            <span className="relative">Lock Seat</span>
+            <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </motion.div>
       </div>
     </section>

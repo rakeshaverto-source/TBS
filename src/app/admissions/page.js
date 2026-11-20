@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import AdmissionsHero from "@/components/admissions/AdmissionsHero";
 import AdmissionsSteps from "@/components/admissions/AdmissionsSteps";
 import AdmissionsTourForm from "@/components/admissions/AdmissionsTourForm";
-import AdmissionsFees from "@/components/admissions/AdmissionsFees";
 import AdmissionsSeats from "@/components/admissions/AdmissionsSeats";
 import AdmissionsCTA from "@/components/admissions/AdmissionsCTA";
 import { useContent, addSubmission } from "@/lib/content/store";
@@ -51,10 +50,7 @@ export default function AdmissionsPage() {
         handleTourSubmit={handleTourSubmit}
       />
 
-      {/* 4. Transparent Tuition Fees */}
-      <AdmissionsFees />
-
-      {/* 5. Live Seat Availability */}
+      {/* 4. Live Seat Availability (fee details live on /fee-module) */}
       <AdmissionsSeats seats={admissionsData.seats} />
 
       {/* 6. Campus Openness Call to Action */}

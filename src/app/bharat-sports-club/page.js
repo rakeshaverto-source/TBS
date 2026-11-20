@@ -1,15 +1,12 @@
 import { CalendarCheck } from "lucide-react";
 import InfoHero from "@/components/info/InfoHero";
 import { SPORTS_CLUB } from "@/data/schoolInfoData";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Bharat Sports Club | After-School Sports in Panchkula",
-  description:
-    "Bharat Sports Club at The Bharat School, Sector 12, Panchkula: badminton, basketball, skating, chess and pickleball. Open to students and outsiders. Book your slot online.",
-  path: "/bharat-sports-club",
-  image: SPORTS_CLUB.banner,
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/bharat-sports-club");
+}
 
 function BookButton({ className = "" }) {
   return (

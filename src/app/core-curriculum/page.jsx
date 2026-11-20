@@ -23,7 +23,8 @@ export default function CoreCurriculumPage() {
       {/* 1. Hero Section */}
       <CurriculumHero 
         heroData={coreCurriculumData.hero} 
-        onJumpToBooks={handleJumpToBooks} 
+        onJumpToBooks={handleJumpToBooks}
+        booklistSession={booksData.session}
       />
 
       {/* 2. 5 Core Curriculum Pillars */}

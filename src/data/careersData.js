@@ -55,3 +55,54 @@ export const openings = [
   }
 ];
 
+
+// Rest of the careers page text. In the hero quote, wrap words in **double stars** to highlight them.
+export const careersPage = {
+  hero: {
+    eyebrow: "Academic & Administrative Recruitment 2027–28",
+    title: "Teach the way you",
+    highlight: "always wanted to.",
+    quote: "We hire for two things that can't always be trained: **real command of your subject**, and **genuine warmth with children**.",
+    primaryButton: { label: "View Current Openings", link: "#openings" },
+    whatsappButton: {
+      label: "WhatsApp Us",
+      link: "https://wa.me/919876155746?text=Hi%2C%20I%20am%20interested%20in%20career%20opportunities%20at%20The%20Bharat%20School",
+    },
+    // secondaryButton: { label: "Book a Classroom Walk", link: "#visit" },
+  },
+  pillars: [
+    {
+      icon: "GraduationCap",
+      title: "Pedagogical Freedom",
+      description: "No rigid bureaucratic boxes. We give educators the autonomy to make ideas come alive and teach for deep conceptual understanding.",
+    },
+    {
+      icon: "Heart",
+      title: "Small Class Sizes",
+      description: "Our student-teacher ratio ensures you know every single child by name, learning style, and personal curiosity.",
+    },
+    {
+      icon: "CheckCircle2",
+      title: "Supportive Culture",
+      description: "Air-conditioned smart classrooms, respectful academic leadership, and a warm family-like staff culture.",
+    },
+  ],
+  openingsSection: {
+    eyebrow: "Active Opportunities",
+    title: "Current Openings",
+    subtitle: "If you have both, we have room for you.",
+    applyButtonLabel: "Apply for this Role",
+  },
+  facultyBanner: {
+    eyebrow: "Teaching Faculty Pool",
+    title: "Educators from Pre-Primary to Class 12",
+    text: "Even if your exact subject isn't listed above, if you have real command of your discipline and genuine warmth with children, we want to hear from you.",
+    buttonLabel: "Send Resume Directly",
+    buttonLink: "mailto:careers@thebharatschool.com?subject=Faculty%20Application%20-%20The%20Bharat%20School",
+  },
+  resume: {
+    title: "Send your resume to:",
+    email: "careers@thebharatschool.com",
+    note: "Attach your updated CV and include the position you are applying for in the subject line.",
+  },
+};

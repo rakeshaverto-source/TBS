@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 // SchoolPad portal (parents and employees use the same link)
-const SCHOOL_PORTAL_URL = "https://onelink.to/by3wzr";
+const SCHOOL_PORTAL_URL = "https://tbspanchkula.schoolpad.in/loginManager/load";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -46,23 +46,12 @@ export default function Navbar() {
       href: "/about",
       dropdown: [
         { name: "Our Story & Vision", href: "/about" },
-        { name: "Leadership Messages", href: "/about#leadership" },
-        { name: "Historical Timeline", href: "/about#timeline" },
         { name: "Junior Branch (Tinkerbelle)", href: "https://tinkerbelle.in/" },
         { name: "Press & Media Coverage", href: "/press-coverage" },
         { name: "Mandatory Public Disclosure (MPD)", href: "/mpd" },
       ],
     },
-    {
-      name: "Core Curriculum",
-      href: "/core-curriculum",
-      dropdown: [
-        { name: "Curriculum Overview", href: "/core-curriculum" },
-        { name: "Booklist & Syllabi", href: "/core-curriculum#booklist-session" },
-        { name: "Academic Excellence", href: "/core-curriculum#academic-excellence" },
-        { name: "Career Guidance Cell", href: "/core-curriculum#career-guidance-cell" },
-      ],
-    },
+    { name: "Core Curriculum", href: "/core-curriculum" },
     {
       name: "Beyond Academics",
       href: "/beyond-academics",
@@ -70,7 +59,6 @@ export default function Navbar() {
         { name: "Beyond Academics Overview", href: "/beyond-academics" },
         { name: "Beyond the Classroom", href: "/beyond-the-classroom" },
         { name: "Bharat Sports Club", href: "/bharat-sports-club" },
-        { name: "Olympiads & Competitions", href: "/beyond-the-classroom#olympiad-calendar" },
       ],
     },
     {
@@ -78,9 +66,7 @@ export default function Navbar() {
       href: "/admissions",
       dropdown: [
         { name: "Overview & Criteria", href: "/admissions" },
-        { name: "5-Step Admission Journey", href: "/admissions#process" },
-        { name: "Fee Structure", href: "/admissions#fees" },
-        { name: "Book a Campus Tour", href: "/admissions#book-tour" },
+        { name: "Fee Structure", href: "/fee-module" },
       ],
     },
     { name: "Blogs", href: "/blogs" },
@@ -145,27 +131,17 @@ export default function Navbar() {
           {/* Logo Section */}
           <div className="shrink-0 flex items-center">
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group">
-              {/* Logo Image */}
-              <div className={`relative shrink-0 transition-all duration-300 ${scrolled ? "h-11 w-10 sm:h-13 sm:w-12" : "h-13 w-11 sm:h-15 sm:w-13.5"}`}>
+              {/* School Logo */}
+              <div className={`shrink-0 rounded-lg bg-white transition-all duration-300 ${scrolled ? "px-1 py-0.5" : "px-2 py-1 shadow-md group-hover:shadow-lg"}`}>
                 <Image
-                  src="/logo.png"
-                  alt="The Bharat School Logo"
-                  fill
-                  sizes="(max-width: 768px) 50px, 60px"
-                  className="object-contain object-center drop-shadow-sm group-hover:drop-shadow-md transition-all"
+                  src="/tbs-logo.png"
+                  alt="The Bharat School - School for the global child, Affiliated with CBSE"
+                  width={2028}
+                  height={444}
+                  sizes="(max-width: 640px) 200px, 280px"
+                  className={`w-auto object-contain transition-all duration-300 ${scrolled ? "h-10 sm:h-12" : "h-11 sm:h-14"}`}
                   priority
                 />
-              </div>
-              {/* Vertical Divider */}
-              <div className={`shrink-0 transition-all duration-300 border-l-[2px] sm:border-l-[3px] ${scrolled ? "h-7 sm:h-8 border-[#e1251b]" : "h-8 sm:h-9 border-white/70"}`}></div>
-              {/* Logo Text */}
-              <div className="flex flex-col justify-center shrink-0">
-                <span className={`font-logo font-extrabold tracking-tight sm:tracking-wide transition-all duration-300 whitespace-nowrap ${scrolled ? "text-sm sm:text-base lg:text-lg text-[#1e3a8a]" : "text-sm sm:text-base lg:text-lg leading-tight text-white drop-shadow-md"}`}>
-                  THE BHARAT SCHOOL
-                </span>
-                <span className={`font-logo font-normal transition-all duration-300 whitespace-nowrap ${scrolled ? "text-[9px] sm:text-[11px] text-slate-600" : "text-[9px] sm:text-[11px] text-white/90 drop-shadow-md"}`}>
-                  towards beginning of success
-                </span>
               </div>
             </Link>
           </div>

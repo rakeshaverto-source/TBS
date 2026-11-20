@@ -13,7 +13,7 @@ import {
   Download 
 } from "lucide-react";
 
-export default function CurriculumHero({ heroData, onJumpToBooks }) {
+export default function CurriculumHero({ heroData, onJumpToBooks, booklistSession }) {
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-slate-50 text-slate-900 border-b border-slate-200/80">
       {/* Background radial lights */}
@@ -84,7 +84,7 @@ export default function CurriculumHero({ heroData, onJumpToBooks }) {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-blue-700 hover:from-blue-900 hover:to-indigo-800 text-white font-semibold shadow-md shadow-blue-900/20 hover:shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Explore Booklist 2026–27</span>
+                <span>Explore Booklist{booklistSession ? ` ${booklistSession}` : ""}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
 

@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { FileText, ArrowRight } from "lucide-react";
 import InfoHero from "@/components/info/InfoHero";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Transfer Certificate | The Bharat School, Panchkula",
-  description: "Lists of Transfer Certificates (TC) issued by The Bharat School, Panchkula for the sessions 2024-25 and 2025-26.",
-  path: "/transfer-certificate",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/transfer-certificate");
+}
 
 const SESSIONS = [
   { href: "/2025-26", label: "Session 2025-26" },

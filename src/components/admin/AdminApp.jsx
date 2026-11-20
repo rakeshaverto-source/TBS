@@ -4,9 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Braces, CheckCircle2, Download, ExternalLink, FileText, Inbox, LayoutDashboard, Lock, LogOut,
-  DatabaseZap, Loader2, Menu, RotateCcw, Save, Trash2, Upload, X,
+  DatabaseZap, Loader2, Menu, Plus, RotateCcw, Save, Trash2, Upload, X,
 } from "lucide-react";
+import { SECTION_LAYOUTS } from "@/lib/content/achievementSections";
 import FieldEditor from "./FieldEditor";
+import SeoEditor from "./SeoEditor";
+import BlogManager from "./BlogManager";
+import JobManager from "./JobManager";
 import { DEFAULT_CONTENT, SECTIONS } from "@/lib/content/defaults";
 import {
   SUBMISSION_TYPES, adminLogin, adminLogout, checkAdminSession, clearLegacyLocalData, deleteSubmission,
@@ -30,7 +34,7 @@ function Login({ onLogin }) {
       await adminLogin(password);
       onLogin();
     } catch (err) {
-      setError(err.status === 401 ? "Galat password." : `Login nahi ho saka: ${err.message}`);
+      setError(err.status === 401 ? "Wrong password." : `Could not log in: ${err.message}`);
     } finally {
       setBusy(false);
     }
@@ -90,7 +94,7 @@ function SectionEditor({ section, onDirtyChange }) {
     try {
       await saveContent(section, draft);
       setSaved(JSON.stringify(draft));
-      flash("Saved — website par changes live hain");
+      flash("Saved. The changes are live on the website.");
     } catch (err) {
       flash(`Save failed: ${err.message}`);
     } finally {
@@ -105,7 +109,7 @@ function SectionEditor({ section, onDirtyChange }) {
   };
 
   const reset = async () => {
-    if (!confirm(`"${meta.label}" ko original default content par reset karein? Aapke edits hat jayenge.`)) return;
+    if (!confirm(`Reset "${meta.label}" to the original default content? Your edits will be removed.`)) return;
     try {
       await resetContent(section);
     } catch (err) {
@@ -183,7 +187,36 @@ function SectionEditor({ section, onDirtyChange }) {
         </div>
       ) : (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-          <FieldEditor value={draft} onChange={setDraft} />
+          {section === "seo" ? <SeoEditor value={draft} onChange={setDraft} /> : <FieldEditor value={draft} onChange={setDraft} />}
+          {section === "achievements" && (
+            <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+              <div className="text-sm font-bold text-slate-800">Add new section</div>
+              <p className="text-xs text-slate-500">
+                A new section is added at the end of the page. Pick a layout, fill in the heading, photos and names under &quot;Extra Sections&quot; above, then click Save.
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                {SECTION_LAYOUTS.map((l) => (
+                  <button
+                    key={l.value}
+                    type="button"
+                    onClick={() => {
+                      setDraft((d) => ({
+                        ...d,
+                        extraSections: [...(Array.isArray(d.extraSections) ? d.extraSections : []), structuredClone(l.template)],
+                      }));
+                      flash("Section added. Fill it in under 'Extra Sections' above, then click Save.");
+                    }}
+                    className="rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-[#1e3a8a]"
+                  >
+                    <span className="flex items-center gap-1.5 text-sm font-semibold text-[#1e3a8a]">
+                      <Plus className="h-4 w-4" /> {l.label}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-slate-500">{l.hint}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -242,7 +275,7 @@ function SubmissionsView({ type }) {
       {rows.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <Inbox className="mx-auto h-8 w-8 text-slate-300" />
-          <p className="mt-3 text-sm text-slate-500">Abhi koi entry nahi hai.</p>
+          <p className="mt-3 text-sm text-slate-500">No entries yet.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -306,7 +339,7 @@ function Dashboard({ go }) {
     file.text().then((text) => {
       try {
         const data = JSON.parse(text);
-        if (!confirm("Import karne se backup wale sections aur entries database mein replace ho jayenge. Continue?")) return;
+        if (!confirm("Importing will replace the matching sections and entries in the database with the ones from the backup. Continue?")) return;
         importAll(data)
           .then(() => alert("Import complete."))
           .catch((err) => alert(`Import failed: ${err.message}`));
@@ -320,13 +353,13 @@ function Dashboard({ go }) {
   const [legacy, setLegacy] = useState(() => getLegacyLocalData());
   const [moving, setMoving] = useState(false);
   const moveLegacy = async () => {
-    if (!confirm("Is browser mein save purana content aur form entries database mein bhej dein? Database ke same sections replace ho jayenge.")) return;
+    if (!confirm("Send the old content and form entries saved in this browser to the database? Matching sections in the database will be replaced.")) return;
     setMoving(true);
     try {
       await importAll(legacy);
       clearLegacyLocalData();
       setLegacy(null);
-      alert("Purana data database mein aa gaya.");
+      alert("The old data has been moved to the database.");
     } catch (err) {
       alert(`Move failed: ${err.message}`);
     } finally {
@@ -337,16 +370,16 @@ function Dashboard({ go }) {
   return (
     <div>
       <h1 className="text-2xl font-black text-slate-900">Dashboard</h1>
-      <p className="mt-1 text-sm text-slate-500">Website ka saara content yahan se manage karein.</p>
+      <p className="mt-1 text-sm text-slate-500">Manage all the website content from here.</p>
 
       {legacy && (
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
           <DatabaseZap className="h-5 w-5 shrink-0 text-amber-600" />
           <p className="min-w-0 flex-1 text-sm text-amber-900">
-            Is browser mein purane admin ka saved data mila hai. Ise database mein bhejein taaki website par dikhe.
+            Data saved by the old admin was found in this browser. Send it to the database so it shows on the website.
           </p>
           <button onClick={moveLegacy} disabled={moving} className="rounded-lg bg-amber-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-60">
-            {moving ? "Moving…" : "Database mein bhejein"}
+            {moving ? "Moving…" : "Send to database"}
           </button>
         </div>
       )}
@@ -375,7 +408,7 @@ function Dashboard({ go }) {
 
       <h2 className="mt-10 text-sm font-black uppercase tracking-wider text-slate-500">Backup</h2>
       <p className="mt-1 text-xs text-slate-500">
-        Content aur form entries MongoDB database mein save hain, images Cloudinary par. Backup file download karke kabhi bhi wapas import kar sakte hain.
+        Content and form entries are saved in the MongoDB database, and images on Cloudinary. Download a backup file and you can import it back at any time.
       </p>
       <div className="mt-3 flex flex-wrap gap-3">
         <button
@@ -403,7 +436,7 @@ export default function AdminApp() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const go = (next) => {
-    if (dirty && !confirm("Unsaved changes hain. Chhod kar aage badhein?")) return;
+    if (dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
     setDirty(false);
     setView(next);
     setMenuOpen(false);
@@ -502,7 +535,13 @@ export default function AdminApp() {
         <main className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
           {view === "dashboard" && <Dashboard go={go} />}
           {view.startsWith("sub:") && <SubmissionsView type={view.slice(4)} />}
-          {SECTIONS.some((s) => s.key === view) && <SectionEditor key={view} section={view} onDirtyChange={setDirty} />}
+          {view === "blogs" && (
+            <BlogManager onDirtyChange={setDirty} renderAdvanced={() => <SectionEditor key="blogs" section="blogs" onDirtyChange={setDirty} />} />
+          )}
+          {view === "careers" && (
+            <JobManager onDirtyChange={setDirty} renderAdvanced={() => <SectionEditor key="careers" section="careers" onDirtyChange={setDirty} />} />
+          )}
+          {view !== "blogs" && view !== "careers" && SECTIONS.some((s) => s.key === view) && <SectionEditor key={view} section={view} onDirtyChange={setDirty} />}
         </main>
       </div>
     </div>

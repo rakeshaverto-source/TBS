@@ -105,13 +105,13 @@ export default function OurStory() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="hidden lg:block"
             >
-              <button className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#1e3a8a] text-white rounded-full font-bold overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-900/30">
+              {/* <button className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#1e3a8a] text-white rounded-full font-bold overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-900/30">
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
                 <span className="relative z-10">Read Full Heritage</span>
                 <svg className="relative z-10 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </button>
+              </button> */}
             </motion.div>
           </div>
 

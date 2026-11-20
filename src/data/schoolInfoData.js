@@ -43,43 +43,96 @@ export const SOCIALS = [
 
 export const CONTACT_CLASSES = ["Class I", "Class II", "Class III", "Class IV", "Class V", "Class VI", "Class VII", "Class VIII", "Class IX", "Class X", "Class XI", "Class XII"];
 
+// FAQ page content (from the school's FAQs document, Nov 2026). Each item has a category,
+// and the FAQ page groups the questions under these category headings in this order.
 export const FAQ = {
-  title: "The British School Transformation to The Bharat School",
+  title: "Answers to the questions parents ask us most: academics, safety, activities, teachers, fees and the senior secondary wing.",
   items: [
-    { q: "Why the name change?", a: "The change aligns with our commitment to cultural integration and educational excellence." },
-    { q: "Will there be any changes in school values?", a: "No, our values remain the same." },
-    { q: "When will the new name be officially implemented?", a: "The change will be effective from the next academic session (2024-25)." },
-    { q: "How does this impact my child's education?", a: "Our focus on quality education remains unwavering." },
-    { q: "What happens to the junior branch's name?", a: "\"Tinkerbelle: The Junior branch of The Bharat School\" replaces the previous name." },
     {
-      q: "Will uniforms or logos change?",
-      a: "No, there are slight changes to uniform which will be a gradual process. We are updating our logo on all school assets including the uniform.",
+      c: "Academics & Pedagogy",
+      q: "What board/curriculum do you follow, and how is it implemented?",
+      a: "We follow the CBSE curriculum and it goes beyond rote memorization. We highlight experiential learning, have smart classrooms and work with conceptual clarity aligned with the National Education Policy (NEP).",
     },
-    { q: "Is the school's ownership changing?", a: "No, ownership remains unchanged." },
     {
-      q: "How can I get more information?",
-      a: "Reach out to our Front Desk for a one-on-one discussion with the administration. Leave your queries with our front desk & the admin team will get back to you in 24 hours.",
+      c: "Academics & Pedagogy",
+      q: "What is the student-to-teacher ratio?",
+      a: "It is 30:1 and this ensures every child receives individualized attention.",
     },
-    { q: "Can I provide feedback on the change?", a: "Yes, we welcome your feedback during the individual discussion or through the school pad." },
-    { q: "How will this benefit my child's education?", a: "The change aims to enhance cultural integration and global competitiveness." },
-    { q: "Are there any events planned to celebrate the rebranding?", a: "Details about any celebratory events will be shared in due course." },
     {
-      q: "Will email addresses & School Pad change for communication?",
-      a: "Yes, over a period of time & the same will be communicated to the parents. Yes, communication will remain on the School Pad.",
+      c: "Academics & Pedagogy",
+      q: "How do you support both high-achieving students and those who need extra help?",
+      a: "We have a differential learning approach: remedial classes for students needing a boost, and Olympiad prep, leadership roles and advanced clubs for fast learners.",
     },
-    { q: "Can I still use the old-school name in official documents?", a: "Yes, for classes & students till March 2024." },
-    { q: "How was the new name chosen?", a: "The name was selected to embody our commitment to national values and global education standards." },
-    { q: "Will the change affect CBSE Affiliation?", a: "No, our affiliations remain the same." },
-    { q: "Will the website and social media be updated?", a: "Yes, all digital platforms will reflect the new name." },
-    { q: "What steps are being taken to ensure a smooth transition?", a: "We have a detailed transition plan in place to minimize disruptions." },
     {
-      q: "Can I reach out for individual discussions about the change?",
-      a: "Absolutely, please contact our front desk to schedule a one-on-one discussion with the administration team. They will connect with you within 24 working hours.",
+      c: "Academics & Pedagogy",
+      q: "What is your homework and assessment policy?",
+      a: "Early years focus on skill-building without heavy homework, while senior grades use continuous, low-stress formative assessments alongside periodic exams to track real progress.",
+    },
+    {
+      c: "Academics & Pedagogy",
+      q: "What other languages are taught apart from English and Hindi?",
+      a: "As per the latest CBSE guidelines, we are teaching Sanskrit as the second Indian language in our school.",
+    },
+    {
+      c: "Safety, Health & Pastoral Care",
+      q: "What security measures are in place on campus and during transit?",
+      a: "24/7 CCTV surveillance, background-verified staff, strict visitor access logs, and GPS-enabled buses with speed governors and female attendants on all transport routes.",
+    },
+    {
+      c: "Safety, Health & Pastoral Care",
+      q: "What is your policy on bullying and emotional well-being?",
+      a: "We have a zero-tolerance policy toward bullying, backed by regular workshops on empathy and digital safety as well as access to a school counsellor.",
+    },
+    {
+      c: "Co-Curricular & Holistic Development",
+      q: "What sports and art facilities are available?",
+      a: "We have skating, badminton, basketball, chess, pickleball, martial arts, gymnastics, indoor sports, music and dance. Specialized coaches train students for inter-school and state-level competitions.",
+    },
+    {
+      c: "Co-Curricular & Holistic Development",
+      q: "How does the school balance academics with extracurricular activities?",
+      a: "Co-curricular activities are integrated into the regular weekly timetable rather than treated as an afterthought, ensuring students develop life skills, teamwork and confidence without sacrificing study time.",
+    },
+    {
+      c: "Faculty & Parent-School Partnership",
+      q: "What are the qualifications and experience of your teachers?",
+      a: "All faculty members hold accredited teaching degrees and undergo regular professional development workshops to stay updated with modern teaching methodologies.",
+    },
+    {
+      c: "Faculty & Parent-School Partnership",
+      q: "How and how often does the school communicate with parents?",
+      a: "Our communication channels are very transparent. We have dedicated school portals and an app for daily updates, regular Parent-Teacher Meetings (PTMs) and open-door access to coordinators and leadership for urgent concerns.",
+    },
+    {
+      c: "Admissions, Fees & Logistics",
+      q: "What is the fee structure and are there any hidden costs?",
+      a: "There are no hidden costs and we are very transparent in our dealings.",
+    },
+    {
+      c: "Admissions, Fees & Logistics",
+      q: "What are the school timings and transport routes?",
+      a: "The school time is from 8:15 am to 2:15 pm. Our school transport provides bus facility to all sectors of Panchkula and other areas covering Zirakpur, Pinjore, Ramgarh and Manimajra.",
+    },
+    {
+      c: "Senior Secondary Classes",
+      q: "How does the school prepare students for Board Exams?",
+      a: "We have dedicated extra classes and doubt-clearing sessions after regular hours specifically tailored for Board students. These are broken into small groups so teachers can focus on individual learning gaps.",
+    },
+    {
+      c: "Senior Secondary Classes",
+      q: "What has been your result of the last five years?",
+      a: "We have 100% result in our Board Classes. Our students have been scoring well in their Board Exams.",
+    },
+    {
+      c: "Senior Secondary Classes",
+      q: "Which streams are available in the Senior Secondary Wing?",
+      a: "We have Commerce and Humanities streams available in our school.",
     },
   ],
 };
 
 const up = (p) => `/wp-content/uploads/${p}`;
+const ach = (p) => `/achievements/${p}.webp`;
 
 export const CBSE_RESULTS = [
   {
@@ -131,6 +184,30 @@ export const CBSE_RESULTS = [
     ],
   },
   {
+    title: "Class X (2023-2024)",
+    toppers: [
+      { name: "Sukhdeep Singh", score: "93.4%", photo: ach("cbse/x-2023-24-sukhdeep-singh") },
+      { name: "Bhavil Goyal", score: "91.6%", photo: ach("cbse/x-2023-24-bhavil-goyal") },
+      { name: "Deepinder Singh", score: "91.2%", photo: ach("cbse/x-2023-24-deepinder-singh") },
+    ],
+  },
+  {
+    title: "Class X (2024-2025)",
+    toppers: [
+      { name: "Suryavir Singh", score: "99%", photo: ach("cbse/x-2024-25-suryavir-singh") },
+      { name: "Nanki Walia", score: "96.8%", photo: ach("cbse/x-2024-25-nanki-walia") },
+      { name: "Hridyansh Malhotra", score: "95.2%", photo: ach("cbse/x-2024-25-hridyansh-malhotra") },
+    ],
+  },
+  {
+    title: "Class X (2025-2026)",
+    toppers: [
+      { name: "Naamya Wadhawan", score: "98.2%", photo: ach("cbse/x-2025-26-naamya-wadhawan") },
+      { name: "Avni Garg", score: "97.4%", photo: ach("cbse/x-2025-26-avni-garg") },
+      { name: "Amritpreet Kaur", score: "96.4%", photo: ach("cbse/x-2025-26-amritpreet-kaur") },
+    ],
+  },
+  {
     title: "Class XII (2019-2020)",
     toppers: [
       { name: "Vanshika Bhasin", score: "92.6%", stream: "Humanities", photo: up("2024/12/p22.png") },
@@ -157,6 +234,40 @@ export const CBSE_RESULTS = [
       { name: "Kanak Thakur", score: "91.6%", stream: "Humanities", photo: up("2024/12/Kanak.png") },
     ],
   },
+  {
+    title: "Class XII (2023-2024)",
+    toppers: [
+      { name: "Rudra Singla", score: "90.4%", photo: ach("cbse/xii-2023-24-rudra-singla") },
+      { name: "Mannan Lakhanpal", score: "87.4%", photo: ach("cbse/xii-2023-24-mannan-lakhanpal") },
+      { name: "Saaransh Sharma", score: "87%", photo: ach("cbse/xii-2023-24-saaransh-sharma") },
+    ],
+  },
+  {
+    title: "Class XII (2024-2025)",
+    toppers: [{ name: "Kaustubh", score: "81.6%", photo: ach("cbse/xii-2024-25-kaustubh") }],
+  },
+  {
+    title: "Class XII (2025-2026)",
+    toppers: [
+      { name: "Sukhdeep Singh", score: "95.2%", photo: ach("cbse/xii-2025-26-sukhdeep-singh") },
+      { name: "Vishesh Verma", score: "88.2%", photo: ach("cbse/xii-2025-26-vishesh-verma") },
+      { name: "Shivam Mahajan", score: "88%", photo: ach("cbse/xii-2025-26-shivam-mahajan") },
+    ],
+  },
+];
+
+// Students who scored 100 in a subject (from "100% Distinction.xls", 16.11.2026)
+const dis = (name) => ({ name, photo: ach(`distinction/${name.toLowerCase().replace(/\s+/g, "-")}`) });
+export const DISTINCTION = [
+  { subject: "English", students: [dis("Medha Sanan")] },
+  { subject: "Mathematics", students: [dis("Aniketa Chauhan"), dis("Sukrit Jindal")] },
+  { subject: "Hindi", students: [dis("Thwishaa Mehta")] },
+  { subject: "Social Science", students: [dis("Agam Bhullar"), dis("Advit Bhullar"), dis("Naina Singh")] },
+  {
+    subject: "Information Technology",
+    students: ["Dhananjay Malhotra", "Manavjit Singh Saini", "Trisha Mahajan", "Juanita Puri", "Suryavir Singh", "Nanki Walia", "Navraj Singh", "Avni Garg", "Kuber Anand", "Kunsh Wadhawan"].map(dis),
+  },
+  { subject: "Introduction to Financial Markets", students: [dis("Naamya Wadhawan"), dis("Amritpreet Kaur"), dis("Parakshi")] },
 ];
 
 export const SPORTS_STAR = {
@@ -298,24 +409,6 @@ export const STAFF = [
   ["Ms. Nishu Gaind", "Non Teaching", "M.A, B.A, PTT, PGDCA"],
   ["Ms. Aditi Wadhwa", "Non Teaching", "MFC, BCA, B.Ed"],
 ].map(([name, designation, qualification]) => ({ name, designation, qualification }));
-
-export const FEE_MODULE = {
-  session: "2025-2026",
-  rows: [
-    { cls: "Class I", fee: "₹ 8,050" },
-    { cls: "Class II", fee: "₹ 8,500" },
-    { cls: "Class III to V", fee: "₹ 9,000" },
-    { cls: "Class VI", fee: "₹ 9,500" },
-    { cls: "Class VII to X", fee: "₹ 10,000" },
-    { cls: "Class XI & XII", fee: "₹ 6,500" },
-  ],
-  admissionFee: "₹ 60,000",
-  notes: [
-    "First installment of fee will be paid through online mode. Contact school office for details.",
-    "Fee is to be paid in quarterly mode.",
-    "We do not charge any caution money. Fee once paid is non refundable.",
-  ],
-};
 
 export const DOCUMENTS = {
   mpd: { title: "Mandatory Public Disclosure", file: up("2025/08/MPD-Form.docx-1.pdf") },

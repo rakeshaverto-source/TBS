@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, ChevronRight, Clock, Phone, Tag } from "lucide-react";
-import blogContent from "@/data/blogContent.json";
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
+import { getBlogBody } from "@/lib/server/blogBody";
+import { normalizeSlug, sanitizeHtml } from "@/lib/blogUtils";
 import { SITE_URL, getSectionContent } from "@/lib/server/content";
+import { getSeoGlobal, getSeoSection, resolveSeo } from "@/lib/server/seo";
+import { blogSeoDefaults, pageMetadata } from "@/lib/seo";
 
 // Pages are built ahead of time and refreshed from the database every 5 minutes,
 // so edits made in the admin panel show up without a redeploy.
@@ -15,17 +18,10 @@ export function generateStaticParams() {
 }
 
 // A few imported WordPress slugs contain percent-encoded emoji ("...-%f0%9f%8c%8c"),
-// while the URL param arrives decoded, so compare both in decoded form.
-function normalizeSlug(s) {
-  try {
-    return decodeURIComponent(s);
-  } catch {
-    return s;
-  }
-}
-
+// while the URL param arrives decoded, so normalizeSlug compares both in decoded form.
+// Draft posts (saved but not published in the admin) are not shown.
 async function findPost(slug) {
-  const { posts } = await getSectionContent("blogs");
+  const posts = (await getSectionContent("blogs")).posts.filter((p) => !p.draft);
   const wanted = normalizeSlug(slug);
   const index = posts.findIndex((p) => normalizeSlug(p.slug) === wanted);
   return index === -1 ? null : { post: posts[index], posts };
@@ -36,35 +32,28 @@ export async function generateMetadata({ params }) {
   const found = await findPost(slug);
   if (!found) return { title: "Article not found | The Bharat School" };
   const { post } = found;
-  const seo = post.seo || {};
-  const title = seo.title || `${post.title} | The Bharat School`;
-  const description = seo.description || post.excerpt;
-  const image = seo.ogImage || post.coverImage;
-  const url = `/blogs/${post.slug}`;
-  return {
-    title: { absolute: title },
-    description,
-    keywords: post.tags,
-    alternates: { canonical: url },
-    robots: seo.noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
-    openGraph: {
-      type: "article",
-      url,
-      title,
-      description,
-      siteName: "The Bharat School",
-      locale: "en_IN",
-      images: image ? [{ url: image, alt: post.coverAlt || post.title }] : undefined,
+  const path = `/blogs/${post.slug}`;
+  const section = await getSeoSection();
+  const global = await getSeoGlobal(section);
+  // the SEO section's entry for this post wins field by field over the post's own SEO
+  const seo = resolveSeo(section[path], blogSeoDefaults(post));
+  return pageMetadata({
+    ...seo,
+    path,
+    image: seo.image || global.defaultImage,
+    imageAlt: post.coverAlt || post.title,
+    siteName: global.siteName,
+    type: "article",
+    extraOpenGraph: {
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       section: post.category,
       tags: post.tags,
     },
-    twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
-  };
+  });
 }
 
-function jsonLd(post) {
+function jsonLd(post, seo) {
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const data = {
     "@context": "https://schema.org",
@@ -73,8 +62,8 @@ function jsonLd(post) {
         "@type": "BlogPosting",
         "@id": `${url}#article`,
         headline: post.title,
-        description: post.seo?.description || post.excerpt,
-        image: post.seo?.ogImage || post.coverImage,
+        description: seo.description,
+        image: seo.image || undefined,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
         mainEntityOfPage: url,
@@ -132,10 +121,7 @@ export default async function BlogPostPage({ params }) {
   if (!found) notFound();
   const { post, posts } = found;
 
-  const paragraphs = Array.isArray(post.content) ? post.content.filter(Boolean) : [];
-  const { html, toc } = paragraphs.length || !blogContent[post.slug]
-    ? { html: null, toc: [] }
-    : withHeadingIds(blogContent[post.slug]);
+  const { html, toc } = withHeadingIds(sanitizeHtml(await getBlogBody(post)));
 
   const related = posts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
   const recent = posts.filter((p) => p.slug !== post.slug).slice(0, 5);
@@ -143,7 +129,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post, resolveSeo((await getSeoSection())[`/blogs/${post.slug}`], blogSeoDefaults(post))) }} />
 
       {/* Header */}
       <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-[#0d1527] text-white overflow-hidden">
@@ -184,13 +170,7 @@ export default async function BlogPostPage({ params }) {
           />
         )}
 
-        {html ? (
-          <div className="blog-content" dangerouslySetInnerHTML={{ __html: html }} />
-        ) : (
-          <div className="blog-content">
-            {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </div>
-        )}
+        <div className="blog-content" dangerouslySetInnerHTML={{ __html: html }} />
 
         {post.tags?.length > 0 && (
           <div className="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2">

@@ -1,6 +1,6 @@
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 
-// Embeds a PDF with open / download buttons. Phones that can't show PDFs inline get the buttons.
+// Embeds a PDF inline. Phones that can't show PDFs inline get a fallback link.
 export default function PdfDocument({ title, file, note }) {
   return (
     <section className="py-12 sm:py-16 bg-slate-50">
@@ -13,25 +13,6 @@ export default function PdfDocument({ title, file, note }) {
             <div className="flex-1 min-w-0">
               <h2 className="text-lg sm:text-xl font-black text-slate-900">{title}</h2>
               {note && <p className="text-sm text-slate-500">{note}</p>}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <a
-                href={file}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#1e3a8a] text-white hover:bg-[#172554] transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Open PDF
-              </a>
-              <a
-                href={file}
-                download
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                Download
-              </a>
             </div>
           </div>
           <object data={`${file}#view=FitH`} type="application/pdf" className="w-full h-[75vh] min-h-[480px] bg-slate-100" aria-label={title}>

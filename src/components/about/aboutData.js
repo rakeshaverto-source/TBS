@@ -7,7 +7,7 @@ export const aboutData = {
 
   mentors: {
     title: "Mentors",
-    image: "/One.jpeg",
+    image: "/mentors.webp",
     text: "The learners require assistance to integrate prior knowledge with new knowledge. Children develop the ability to learn and how to learn. The spirit of enquiry is encouraged and concepts are clarified at the grass root level so as to build a strong foundation with the global outlook and a world vision.",
   },
 
@@ -92,7 +92,7 @@ export const aboutData = {
     {
       year: "2017",
       icon: "GraduationCap",
-      desc: "CBSE Affiliation",
+      desc: "CBSE Affiliation-",
     },
     {
       year: "2019",

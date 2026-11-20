@@ -29,7 +29,7 @@ export default function BeyondCTA() {
             href="/admissions#book-tour"
             className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/15 border border-white/20 text-white transition-all backdrop-blur-sm"
           >
-            Book Campus Tour
+            Visit The Campus
           </Link>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function AdmissionsFees() {
                       {plan.footer}
                     </span>
                   ) : <span />}
-                  <a href="#book-tour" className={`inline-flex items-center gap-1 font-bold ${plan.accent} hover:underline shrink-0`}>
+                  <a href="/admissions#book-tour" className={`inline-flex items-center gap-1 font-bold ${plan.accent} hover:underline shrink-0`}>
                     {plan.link}
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </a>

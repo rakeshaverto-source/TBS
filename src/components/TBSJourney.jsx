@@ -93,17 +93,17 @@ export default function TBSJourney() {
 
             {/* Scroll Indicator */}
             <div className="mt-12 lg:mt-24 flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full border border-slate-200/80 bg-white/80 backdrop-blur-md flex items-center justify-center text-[#1e3a8a] shadow-md">
+              {/* <div className="w-11 h-11 rounded-full border border-slate-200/80 bg-white/80 backdrop-blur-md flex items-center justify-center text-[#1e3a8a] shadow-md">
                 <ArrowDown className="w-4 h-4 animate-bounce text-[#ef4444]" />
-              </div>
-              <div className="flex flex-col">
+              </div> */}
+              {/* <div className="flex flex-col">
                 <span className="text-[10px] font-black tracking-widest text-slate-400 uppercase">
                   Scroll To Explore
                 </span>
                 <span className="text-xs font-bold text-[#1e3a8a]">
                   Educational Pathway ↓
                 </span>
-              </div>
+              </div> */}
             </div>
           </div>
 

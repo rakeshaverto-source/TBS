@@ -148,19 +148,23 @@ export default function CurriculumModules({ modules }) {
                     <img
                       src={mod.image}
                       alt={mod.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className={`w-full h-full object-cover ${mod.imagePosition || "object-center"} group-hover:scale-105 transition-transform duration-500`}
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                    
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-amber-300 drop-shadow-sm">
-                        The Bharat School
-                      </p>
-                      <p className="text-sm font-bold drop-shadow-md">
-                        {mod.title}
-                      </p>
-                    </div>
+                    {!mod.hideImageCaption && (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+
+                        <div className="absolute bottom-4 left-4 right-4 text-white">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-amber-300 drop-shadow-sm">
+                            The Bharat School
+                          </p>
+                          <p className="text-sm font-bold drop-shadow-md">
+                            {mod.title}
+                          </p>
+                        </div>
+                      </>
+                    )}
                   </div>
                   )}
                 </div>
@@ -175,7 +179,11 @@ export default function CurriculumModules({ modules }) {
                   transition={{ duration: 0.6 }}
                   className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"
                 >
-                  {mod.gallery.map((src, gIdx) => (
+                  {mod.gallery.map((item, gIdx) => {
+                    // item is a path, or { src, position } to choose which part of the photo shows
+                    const src = typeof item === "string" ? item : item.src;
+                    const position = typeof item === "string" ? "object-center" : item.position;
+                    return (
                     <div
                       key={src}
                       className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200/80 shadow-md bg-slate-100"
@@ -183,12 +191,13 @@ export default function CurriculumModules({ modules }) {
                       <img
                         src={src}
                         alt={`${mod.title} ${gIdx + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className={`w-full h-full object-cover ${position} group-hover:scale-110 transition-transform duration-700`}
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1e3a8a]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
-                  ))}
+                    );
+                  })}
                 </motion.div>
               )}
               </React.Fragment>

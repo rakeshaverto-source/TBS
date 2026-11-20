@@ -49,6 +49,18 @@ body {
 .blog-content th, .blog-content td { border: 1px solid #e2e8f0; padding: 0.6em 0.9em; text-align: left; }
 .blog-content th { background: #f1f5f9; font-weight: 700; }
 .blog-content iframe { max-width: 100%; }
+/* imported WordPress articles carry fixed widths on figures / images */
+.blog-content figure, .blog-content .wp-block-image { max-width: 100% !important; width: auto !important; }
+.blog-content img { height: auto !important; }
+
+/* the article editor in the admin (same look as the live article) */
+.rte-content { font-size: 1rem; }
+.rte-content > :first-child { margin-top: 0; }
+.rte-content p:empty { display: block; min-height: 1.8em; }
+.rte-content img { cursor: default; }
+.rte-content img:hover { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.rte-content h2 { margin-top: 1.4em; }
+.rte-content :is(h2, h3, h4, p, li, blockquote) { word-break: break-word; }
 
 @keyframes marquee {
   0% { transform: translateX(0); }

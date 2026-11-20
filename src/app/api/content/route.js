@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { contentCollection } from "@/lib/server/db";
 import { handle, requireAdmin } from "@/lib/server/auth";
 import { SECTIONS } from "@/lib/content/defaults";
@@ -26,5 +27,7 @@ export const PUT = handle(async (request) => {
   await Promise.all(
     entries.map(([k, value]) => col.replaceOne({ _id: k }, { _id: k, value, updatedAt: now }, { upsert: true }))
   );
+  // meta tags are rendered into the static pages, so rebuild them with the imported values
+  if (entries.some(([k]) => k === "seo")) revalidatePath("/", "layout");
   return NextResponse.json({ saved: entries.map(([k]) => k) });
 });

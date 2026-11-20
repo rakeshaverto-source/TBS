@@ -1,13 +1,11 @@
 import InfoHero from "@/components/info/InfoHero";
 import AlumniForm from "@/components/info/AlumniForm";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Join Our Alumni | The Bharat School, Panchkula",
-  description:
-    "Former students of The Bharat School (formerly The British School), Panchkula: register with the TBS Alumni network and stay connected with your school.",
-  path: "/alumni",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/alumni");
+}
 
 export default function AlumniPage() {
   return (

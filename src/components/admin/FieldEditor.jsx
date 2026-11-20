@@ -1,18 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronRight, ChevronUp, Copy, ImagePlus, Loader2, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronRight, ChevronUp, Copy, Crop, ImagePlus, Loader2, Plus, Trash2 } from "lucide-react";
+import ImageCropper from "./ImageCropper";
 import { ICONS, ICON_NAMES } from "@/lib/icons";
 import { uploadImage } from "@/lib/content/store";
+import { BOOKLIST_GROUPS } from "@/lib/content/booklist";
+import { SECTION_BACKGROUNDS, SECTION_LAYOUTS } from "@/lib/content/achievementSections";
 
 /* ---------- helpers ---------- */
 
 const IMAGE_KEY = /(image|img|src|avatar|cover|bgurl|photo|logo|gallery|images|collage)/i;
 const IMAGE_VALUE = /(\.(png|jpe?g|webp|avif|gif|svg)(\?.*)?$)|^data:image\//i;
-const LONG_KEY = /(desc|description|text|message|quote|content|summary|excerpt|paragraph|detail|about|subtitle|tbsSupport|idealFor)/i;
-const TITLE_KEYS = ["title", "name", "heading", "label", "year", "grade", "parent", "parentName", "className", "role", "code", "value", "text", "quote", "id"];
+const LONG_KEY = /(desc|description|text|message|quote|content|summary|excerpt|paragraph|detail|about|subtitle|tbsSupport|idealFor|answer)/i;
+const TITLE_KEYS = ["question", "title", "name", "heading", "label", "level", "subject", "year", "grade", "parent", "parentName", "className", "role", "code", "value", "text", "quote", "id"];
 
 export function humanize(key) {
+  // page URLs (e.g. the SEO section's "/about") are shown as-is
+  if (String(key).startsWith("/")) return String(key);
   return String(key)
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
@@ -33,10 +38,16 @@ function itemTitle(item, index) {
 
 /** Builds an empty item with the same shape as an existing one. */
 function blankLike(sample) {
-  if (Array.isArray(sample)) return [];
+  // lists of objects keep one blank entry, so the admin can see what to fill in
+  // (e.g. a new booklist class comes with one empty table and row)
+  if (Array.isArray(sample)) {
+    const first = sample[0];
+    return first !== null && typeof first === "object" ? [blankLike(first)] : [];
+  }
   if (sample === null || sample === undefined) return "";
   if (typeof sample === "object") {
-    return Object.fromEntries(Object.entries(sample).map(([k, v]) => [k, blankLike(v)]));
+    // an Achievements section keeps its layout / background, so the new one draws the same way
+    return Object.fromEntries(Object.entries(sample).map(([k, v]) => [k, k === "layout" || k === "background" ? v : blankLike(v)]));
   }
   if (typeof sample === "number") return 0;
   if (typeof sample === "boolean") return false;
@@ -51,22 +62,27 @@ const inputCls =
 // Cloudinary's free plan rejects images over 10 MB
 const MAX_UPLOAD_MB = 10;
 
-function ImageField({ value, onChange }) {
+export function ImageField({ value, onChange }) {
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
+  // image waiting in the crop dialog: { src, file?, name }
+  const [cropping, setCropping] = useState(null);
 
-  const onFile = async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
+  const closeCropper = () => {
+    if (cropping?.file) URL.revokeObjectURL(cropping.src);
+    setCropping(null);
+  };
+
+  const upload = async (file) => {
     if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-      setError(`Image ${MAX_UPLOAD_MB} MB se chhoti honi chahiye.`);
+      setError(`The image must be smaller than ${MAX_UPLOAD_MB} MB.`);
       return;
     }
     setError("");
     setUploading(true);
     try {
       onChange(await uploadImage(file));
+      closeCropper();
     } catch (err) {
       setError(`Upload failed: ${err.message}`);
     } finally {
@@ -74,7 +90,23 @@ function ImageField({ value, onChange }) {
     }
   };
 
+  const onFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setError("");
+    // SVG/GIF can't be cropped on a canvas without losing vectors/animation
+    if (/image\/(svg|gif)/i.test(file.type)) return upload(file);
+    setCropping({ src: URL.createObjectURL(file), file, name: file.name });
+  };
+
+  const cropExisting = () => {
+    setError("");
+    setCropping({ src: value, name: value.split("/").pop()?.split("?")[0] || "image" });
+  };
+
   const isData = typeof value === "string" && value.startsWith("data:");
+  const canCrop = typeof value === "string" && value && !/\.(svg|gif)(\?.*)?$/i.test(value);
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
@@ -100,14 +132,35 @@ function ImageField({ value, onChange }) {
             {uploading ? "Uploading…" : "Upload"}
             <input type="file" accept="image/*" className="hidden" onChange={onFile} disabled={uploading} />
           </label>
+          {canCrop && (
+            <button
+              type="button"
+              onClick={cropExisting}
+              disabled={uploading}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            >
+              <Crop className="h-3.5 w-3.5" /> Crop
+            </button>
+          )}
           {isData && (
             <button type="button" onClick={() => onChange("")} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50">
               Remove upload
             </button>
           )}
         </div>
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && !cropping && <p className="text-xs text-red-600">{error}</p>}
       </div>
+      {cropping && (
+        <ImageCropper
+          src={cropping.src}
+          fileName={cropping.name}
+          busy={uploading}
+          error={error}
+          onCancel={closeCropper}
+          onCrop={upload}
+          onSkip={cropping.file ? () => upload(cropping.file) : undefined}
+        />
+      )}
     </div>
   );
 }
@@ -151,6 +204,33 @@ function LeafField({ name, parentKey, value, onChange }) {
 
   const str = value ?? "";
 
+  // booklist class group: decides which filter chip shows the class
+  if (key === "group" && (str === "" || BOOKLIST_GROUPS.some((g) => g.id === str))) {
+    return (
+      <select className={inputCls} value={str} onChange={(e) => onChange(e.target.value)}>
+        <option value="">— none —</option>
+        {BOOKLIST_GROUPS.map((g) => (
+          <option key={g.id} value={g.id}>{g.label}</option>
+        ))}
+      </select>
+    );
+  }
+
+  // layout / background of an Achievements section added by the admin
+  const choices =
+    key === "layout" && SECTION_LAYOUTS.some((l) => l.value === str) ? SECTION_LAYOUTS
+    : key === "background" && SECTION_BACKGROUNDS.some((b) => b.value === str) ? SECTION_BACKGROUNDS
+    : null;
+  if (choices) {
+    return (
+      <select className={inputCls} value={str} onChange={(e) => onChange(e.target.value)}>
+        {choices.map((c) => (
+          <option key={c.value} value={c.value}>{c.label}</option>
+        ))}
+      </select>
+    );
+  }
+
   if (key === "icon" && (str === "" || ICON_NAMES.includes(str))) {
     return <IconField value={str} onChange={onChange} />;
   }
@@ -181,7 +261,7 @@ function ArrayField({ name, value, onChange, depth }) {
 
   const update = (i, v) => onChange(value.map((x, idx) => (idx === i ? v : x)));
   const remove = (i) => {
-    if (!confirm("Is item ko delete karein?")) return;
+    if (!confirm("Delete this item?")) return;
     onChange(value.filter((_, idx) => idx !== i));
   };
   const move = (i, dir) => {
@@ -270,9 +350,18 @@ function ObjectField({ value, onChange, depth }) {
       {Object.entries(value).map(([k, v]) => {
         const set = (nv) => onChange({ ...value, [k]: nv });
         const isContainer = v !== null && typeof v === "object";
+        // an empty list of added Achievements sections is filled with the "Add new section" bar
+        if (k === "extraSections" && Array.isArray(v) && v.length === 0) return null;
         if (isContainer) {
           return (
-            <Group key={k} title={humanize(k)} count={Array.isArray(v) ? v.length : null} defaultOpen={depth < 1 && !Array.isArray(v)}>
+            <Group
+              // remounts when the first Achievements section is added, so the group opens
+              key={k === "extraSections" ? `${k}-${v.length > 0}` : k}
+              title={humanize(k)}
+              count={Array.isArray(v) ? v.length : null}
+              // the SEO section has one group per page URL; those start collapsed
+              defaultOpen={(depth < 1 && !Array.isArray(v) && !k.startsWith("/")) || (k === "extraSections" && v.length > 0)}
+            >
               <FieldEditor name={k} value={v} onChange={set} depth={depth + 1} />
             </Group>
           );

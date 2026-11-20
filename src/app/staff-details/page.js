@@ -1,12 +1,11 @@
 import InfoHero from "@/components/info/InfoHero";
 import { STAFF } from "@/data/schoolInfoData";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
-export const metadata = pageMetadata({
-  title: "Staff Details | The Bharat School, Sector 12, Panchkula",
-  description: "Teaching and non-teaching staff of The Bharat School, Sector 12, Panchkula with designation and qualifications.",
-  path: "/staff-details",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/staff-details");
+}
 
 export default function StaffDetailsPage() {
   return (

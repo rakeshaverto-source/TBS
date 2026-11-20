@@ -1,11 +1,10 @@
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
 // The page itself is a client component, so its SEO metadata lives here.
-export const metadata = pageMetadata({
-  title: "Admissions at The Bharat School | CBSE Schools in Panchkula",
-  description: "Learn about the admissions procedure at The Bharat School, one of the best CBSE schools in Panchkula. Explore fee structure, school transportation, and more.",
-  path: "/admissions",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/admissions");
+}
 
 export default function Layout({ children }) {
   return children;

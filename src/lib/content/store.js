@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_CONTENT } from "./defaults";
 import { SUBMISSION_TYPES } from "./types";
+import { normalizeBooklist } from "./booklist";
 
 export { SUBMISSION_TYPES };
 
@@ -70,8 +71,23 @@ export function isContentLoaded() {
   return state.contentLoaded;
 }
 
+// Sections that gained new fields after admins had already saved them: missing
+// fields fall back to the defaults so old saves keep working.
+const FILL_MISSING = new Set(["careers", "achievements", "site", "seo"]);
+const filled = new Map(); // section -> { source, result }, keeps a stable object per saved value
+
 export function getContent(section) {
-  return state.overrides[section] ?? DEFAULT_CONTENT[section];
+  const value = state.overrides[section] ?? DEFAULT_CONTENT[section];
+  // older saves of the booklist used a different shape
+  if (section === "booklist") return normalizeBooklist(value);
+  if (FILL_MISSING.has(section) && value !== DEFAULT_CONTENT[section]) {
+    const cached = filled.get(section);
+    if (cached?.source === value) return cached.result;
+    const result = { ...DEFAULT_CONTENT[section], ...value };
+    filled.set(section, { source: value, result });
+    return result;
+  }
+  return value;
 }
 
 export function isCustomized(section) {

@@ -1,64 +1,65 @@
 
 export const olympiadsData = [
   {
-    id: "imo",
-    name: "IMO (International Mathematics Olympiad)",
-    code: "IMO",
+    id: "igko",
+    name: "International General Knowledge Olympiad",
+    code: "IGKO",
     organizer: "Science Olympiad Foundation (SOF)",
-    subject: "Mathematics & Quantitative Reasoning",
-    category: "mathematics",
-    windowDates: "23 Oct / 26 Nov / 10 Dec 2026",
-    classes: "Classes 1–12",
+    subject: "Current Affairs, Global Awareness & Life Skills",
+    category: "general",
+    windowDates: "Tuesday, October 6, 2026",
+    classes: "Classes I to XII",
     classMin: 1,
     classMax: 12,
-    status: "Registration Open",
-    badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
-    accentBg: "from-blue-600 to-indigo-700",
-    description: "Fosters mathematical genius, conceptual clarity, and rigorous analytical problem-solving skills across all age groups.",
+    status: "Upcoming",
+    badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
+    accentBg: "from-purple-600 to-violet-700",
+    description: "Broadens horizons through contemporary global news, history, heritage, environmental awareness, and life skills.",
     structure: [
-      "Section 1: Logical Reasoning (Spatial, Verbal, Non-Verbal)",
-      "Section 2: Mathematical Reasoning & Core Curriculum",
-      "Section 3: Everyday Mathematics Application",
-      "Section 4: Achievers Section (Higher Order Thinking Skills - HOTS)"
+      "Our Environment, Science and Technology",
+      "India & The World: History, Civics, Geography",
+      "Sports, Arts, and Current Affairs",
+      "Life Skills (Emotional intelligence, Quantitative Aptitude)"
     ],
-    tbsSupport: "Weekly problem circles, specialized speed-drills & previous 10-year paper diagnostic reviews.",
-    highlight: "Flagship Olympiad"
+    tbsSupport: "Daily morning news digests, quiz club buzzers, and weekly current affairs debates.",
+    highlight: "General Knowledge"
   },
   {
-    id: "iso-nso",
-    name: "ISO / NSO (Science Olympiad)",
-    code: "ISO / NSO",
-    organizer: "SOF & National Science Council",
-    subject: "Natural Sciences, Physics, Chem & Biology",
-    category: "science",
-    windowDates: "30 Oct / 19 Nov / 3 Dec 2026",
-    classes: "Classes 1–12",
+    id: "logiqids",
+    name: "LogIQids Logical Reasoning Exam",
+    code: "LOGIQ",
+    organizer: "LogIQids",
+    subject: "Logical Reasoning & Critical Thinking",
+    category: "logic",
+    windowDates: "Thursday, October 22 / Friday, October 23",
+    classes: "Classes I to XII",
     classMin: 1,
     classMax: 12,
-    status: "Registration Open",
-    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    accentBg: "from-emerald-600 to-teal-700",
-    description: "Cultivates scientific temper, experimental inquiry, and deep conceptual understanding of the physical and natural world.",
+    status: "Upcoming",
+    badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
+    accentBg: "from-indigo-600 to-blue-700",
+    description: "Develops mental agility, spatial reasoning, patterns, and analytical problem-solving skills from early years through high school.",
     structure: [
-      "Section 1: Verbal and Non-Verbal Logic",
-      "Section 2: Domain Science (Physics, Chemistry, Biology & Applied Science)",
-      "Section 3: Achievers Section (Advanced Concept synthesis & real-world cases)"
+      "Verbal Reasoning & Critical Thinking",
+      "Spatial & Pattern Recognition",
+      "Mathematical Aptitude & Puzzles",
+      "Lateral Thinking & Problem Solving"
     ],
-    tbsSupport: "Hands-on lab experimentation, scientific reasoning bootcamps, and mentor-led hypothesis testing.",
-    highlight: "High Participation"
+    tbsSupport: "Weekly puzzle sprints, logic worksheets, and dedicated brain-teaser clubs.",
+    highlight: "Aptitude & Logic"
   },
   {
     id: "ieo",
-    name: "IEO (International English Olympiad)",
+    name: "International English Olympiad",
     code: "IEO",
-    organizer: "SOF in partnership with British Council",
+    organizer: "Science Olympiad Foundation (SOF)",
     subject: "English Language, Syntax & Literature",
     category: "languages",
-    windowDates: "Sept 2026 – Jan 2027",
-    classes: "Classes 1–12",
+    windowDates: "Tuesday, November 17, 2026",
+    classes: "Classes I to XII",
     classMin: 1,
     classMax: 12,
-    status: "Early Bird",
+    status: "Upcoming",
     badgeColor: "bg-amber-500/10 text-amber-600 border-amber-200",
     accentBg: "from-amber-600 to-orange-700",
     description: "Tests command of grammar, vocabulary, nuances of communication, and literary comprehension in global contexts.",
@@ -72,43 +73,90 @@ export const olympiadsData = [
     highlight: "Global Standard"
   },
   {
-    id: "igko",
-    name: "IGKO (International General Knowledge Olympiad)",
-    code: "IGKO",
+    id: "iso-nso",
+    name: "International Science Olympiad",
+    code: "NSO",
     organizer: "Science Olympiad Foundation (SOF)",
-    subject: "Current Affairs, Global Affairs & Life Skills",
-    category: "general",
-    windowDates: "Sept 2026 – Nov 2026",
-    classes: "Classes 1–10",
+    subject: "Natural Sciences, Physics, Chem & Biology",
+    category: "science",
+    windowDates: "Thursday, November 19, 2026",
+    classes: "Classes I to X",
     classMin: 1,
     classMax: 10,
     status: "Upcoming",
-    badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
-    accentBg: "from-purple-600 to-violet-700",
-    description: "Broadens horizons through contemporary global news, history, heritage, environmental awareness, and life skills.",
+    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+    accentBg: "from-emerald-600 to-teal-700",
+    description: "Cultivates scientific temper, experimental inquiry, and deep conceptual understanding of the physical and natural world.",
     structure: [
-      "Our Environment, Science and Technology",
-      "India & The World: History, Civics, Geography",
-      "Sports, Arts, and Current Affairs",
-      "Life Skills (Emotional intelligence, Quantitative Aptitude)"
+      "Section 1: Verbal and Non-Verbal Logic",
+      "Section 2: Domain Science (Physics, Chemistry, Biology & Applied Science)",
+      "Section 3: Achievers Section (Advanced Concept synthesis & real-world cases)"
     ],
-    tbsSupport: "Daily morning news digests, quiz club buzzers, and weekly current affairs debates.",
-    highlight: "Broad Awareness"
+    tbsSupport: "Hands-on lab experimentation, scientific reasoning bootcamps, and mentor-led hypothesis testing.",
+    highlight: "High Participation"
   },
   {
-    id: "icso",
-    name: "ICSO (International Cyber & Computer Olympiad)",
-    code: "ICSO",
-    organizer: "SOF / Tech Learning Consortium",
-    subject: "Computing, Logic & Algorithmic Thinking",
-    category: "technology",
-    windowDates: "Nov 2026 – Jan 2027",
-    classes: "Classes 1–12",
+    id: "isso",
+    name: "International Social Studies Olympiad",
+    code: "ISSO",
+    organizer: "Science Olympiad Foundation (SOF)",
+    subject: "History, Geography, Civics & Social Sciences",
+    category: "social-studies",
+    windowDates: "Monday, November 30, 2026",
+    classes: "Classes III to X",
+    classMin: 3,
+    classMax: 10,
+    status: "Upcoming",
+    badgeColor: "bg-yellow-500/10 text-yellow-700 border-yellow-200",
+    accentBg: "from-amber-600 to-yellow-600",
+    description: "Encourages a deep understanding of our past, democratic institutions, global geography, and civic responsibility.",
+    structure: [
+      "Section 1: History, Heritage & Culture",
+      "Section 2: Geography, Environment & Maps",
+      "Section 3: Civics & Democratic Governance",
+      "Section 4: Achievers Section (Analytical HOTS questions)"
+    ],
+    tbsSupport: "Map-reading sprints, interactive timeline projects, and mock parliament discussions.",
+    highlight: "Heritage & Civics"
+  },
+  {
+    id: "imo",
+    name: "International Mathematics Olympiad",
+    code: "IMO",
+    organizer: "Science Olympiad Foundation (SOF)",
+    subject: "Mathematics & Quantitative Reasoning",
+    category: "mathematics",
+    windowDates: "Thursday, December 10, 2026",
+    classes: "Classes I to XII",
     classMin: 1,
     classMax: 12,
     status: "Upcoming",
-    badgeColor: "bg-rose-500/10 text-rose-600 border-rose-200",
-    accentBg: "from-rose-600 to-red-700",
+    badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
+    accentBg: "from-blue-600 to-indigo-700",
+    description: "Fosters mathematical genius, conceptual clarity, and rigorous analytical problem-solving skills across all age groups.",
+    structure: [
+      "Section 1: Logical Reasoning (Spatial, Verbal, Non-Verbal)",
+      "Section 2: Mathematical Reasoning & Core Curriculum",
+      "Section 3: Everyday Mathematics Application",
+      "Section 4: Achievers Section (Higher Order Thinking Skills - HOTS)"
+    ],
+    tbsSupport: "Weekly problem circles, specialized speed-drills & previous 10-year paper diagnostic reviews.",
+    highlight: "Flagship Olympiad"
+  },
+  {
+    id: "icso",
+    name: "International Computer Science Olympiad",
+    code: "ICSO",
+    organizer: "Science Olympiad Foundation (SOF)",
+    subject: "Computing, Logic & Algorithmic Thinking",
+    category: "technology",
+    windowDates: "Thursday, December 17, 2026",
+    classes: "Classes I to X",
+    classMin: 1,
+    classMax: 10,
+    status: "Upcoming",
+    badgeColor: "bg-cyan-500/10 text-cyan-600 border-cyan-200",
+    accentBg: "from-cyan-600 to-blue-700",
     description: "Inspires students to decode algorithmic logic, digital safety, coding syntax, and technological innovations.",
     structure: [
       "Logical & Computational Reasoning",
@@ -118,6 +166,30 @@ export const olympiadsData = [
     ],
     tbsSupport: "Campus computer lab sandbox sessions, live coding simulations, and computational puzzles.",
     highlight: "Future Ready"
+  },
+  {
+    id: "iho",
+    name: "International Hindi Olympiad",
+    code: "IHO",
+    organizer: "Hindi Vikas Sansthan / SilverZone",
+    subject: "Hindi Vyakaran, Bhasha Gyan & Sahitya",
+    category: "languages",
+    windowDates: "Friday, January 22, 2027",
+    classes: "Classes III to X",
+    classMin: 3,
+    classMax: 10,
+    status: "Upcoming",
+    badgeColor: "bg-rose-500/10 text-rose-600 border-rose-200",
+    accentBg: "from-rose-600 to-red-700",
+    description: "Promotes linguistic depth, literary appreciation, vocabulary, and grammatical precision in Hindi.",
+    structure: [
+      "Vyakaran (Shuddh Vartani, Sandhi, Samas, Muhavare)",
+      "Bhasha Gyan evam Shabdaavali",
+      "Gadyansh evam Kavyansh Bodh",
+      "Achievers Section (Uchchatam Star Vyakaran)"
+    ],
+    tbsSupport: "Hindi sahitya sabhas, vyakaran practice sheets, and recitation sessions.",
+    highlight: "Language & Culture"
   }
 ];
 
@@ -192,13 +264,13 @@ export const pillarsData = [
     icon: "Award",
     color: "from-blue-600 to-indigo-800",
     badge: "Academic Rigor & Olympiads",
-    image: "/Smart classroom.png",
+    image: "/competitive-academics.webp",
     description:
       "At TBS, competitive exams are never an afterthought or an optional flyer distributed at the gate. We treat Olympiads as serious intellectual sports. We identify student strengths early, furnish precision prep materials, and celebrate qualifiers at morning assemblies like national heroes.",
     keyFeatures: [
       {
         title: "Curated Problem-Solving Sprints",
-        detail: "Weekly diagnostic sheets tackling Higher Order Thinking Skills (HOTS) well beyond standard textbook questions."
+        detail: "Diagnostic sheets tackling Higher Order Thinking Skills (HOTS) well beyond standard textbook questions."
       },
       {
         title: "Zero-Stress Early Registration",
@@ -222,13 +294,13 @@ export const pillarsData = [
     icon: "Users",
     color: "from-purple-600 to-violet-800",
     badge: "Agency, Ethics & Voice",
-    image: "/cultural day.avif",
+    image: "/student-leadership.webp",
     description:
       "Leadership cannot be mastered by reading a chapter in a civics book. At The Bharat School, the Student Council and Prefectorial Board hold genuine administrative agency. From curating morning assemblies to driving campus sustainability, our students lead with authentic responsibility.",
     keyFeatures: [
       {
         title: "Democratically Elected Student Council",
-        detail: "Head Boy, Head Girl, Sports Captains, and House Prefects elected through manifestos and student ballots."
+        detail: "Head Boy, Head Girl, Sports Captains, and others elected through manifestos and student ballots."
       },
       {
         title: "Campus Operation Ownership",
@@ -236,7 +308,7 @@ export const pillarsData = [
       },
       {
         title: "Peer Mentorship & Mediation",
-        detail: "Senior prefects mentor junior students, resolving everyday peer dynamics with empathy and maturity."
+        detail: "Seniors mentor junior students, resolving everyday peer dynamics with empathy and maturity."
       }
     ],
     stat: "24",

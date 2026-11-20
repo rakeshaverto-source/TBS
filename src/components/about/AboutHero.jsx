@@ -7,7 +7,7 @@ export default function AboutHero() {
       {/* Background Image with Overlay */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/campus-hero.png')" }}
+        style={{ backgroundImage: "url('/school-building.webp')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#070e20]/85 via-[#0a1530]/75 to-[#0f1f44]/90" />
 
@@ -28,9 +28,9 @@ export default function AboutHero() {
           </span>
         </h1>
 
-        <p className="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
+        {/* <p className="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
           Tricity&rsquo;s leading co-ed CBSE day school since 2005. Committed to cultivating intellect, character and future leaders.
-        </p>
+        </p> */}
       </div>
     </section>
   );

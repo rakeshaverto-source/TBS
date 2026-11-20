@@ -119,14 +119,7 @@ export default function TheTBSDifference() {
                   </p>
 
                   <div>
-                    <a href="#" className="inline-flex items-center group">
-                      <div className="relative font-bold text-[#1e3a8a] pb-1">
-                        {activeTab.linkText}
-                        {/* Red underline */}
-                        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#e1251b] transform origin-left transition-transform duration-300 group-hover:scale-x-0"></div>
-                      </div>
-                      <ArrowRight size={18} strokeWidth={2} className="ml-2 text-[#1e3a8a] transition-transform duration-300 group-hover:translate-x-1" />
-                    </a>
+
                   </div>
                 </div>
 

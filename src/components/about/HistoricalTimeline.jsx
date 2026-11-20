@@ -104,7 +104,7 @@ export default function HistoricalTimeline({ timeline }) {
           {/* End Cap */}
           <div className="relative mt-14 flex md:justify-center pl-0">
             <span className="relative z-10 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1e3a8a] text-white text-sm font-bold shadow-lg shadow-blue-900/30">
-              <Sparkles className="w-4 h-4 text-yellow-300" />
+              {/* <Sparkles className="w-4 h-4 text-yellow-300" /> */}
               The journey continues…
             </span>
           </div>

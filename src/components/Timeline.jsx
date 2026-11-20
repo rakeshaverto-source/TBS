@@ -171,17 +171,6 @@ export default function Timeline() {
           </div>
         </div>
 
-        {/* Read Our Story Button */}
-        <div className="mt-8 sm:mt-10 text-center relative z-10">
-          <button className="group relative inline-flex items-center gap-3 px-10 py-4 bg-white text-[#1e3a8a] border-2 border-[#1e3a8a] rounded-full font-bold tracking-wide overflow-hidden transition-all duration-300 hover:scale-[1.02] shadow-[0_10px_30px_rgba(30,58,138,0.15)]">
-            <div className="absolute inset-0 bg-[#1e3a8a] w-0 group-hover:w-full transition-all duration-500 ease-in-out"></div>
-            <span className="relative z-10 group-hover:text-white transition-colors duration-300">Our Story</span>
-            <svg className="relative z-10 w-5 h-5 group-hover:text-white transition-all duration-500 group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
-        </div>
-
       </div>
     </section>
   );

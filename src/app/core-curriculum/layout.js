@@ -1,11 +1,10 @@
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 
 // The page itself is a client component, so its SEO metadata lives here.
-export const metadata = pageMetadata({
-  title: "Best Schools in Panchkula - Core Curriculum at The Bharat School",
-  description: "Best Schools The Bharat School in Panchkula offers a holistic curriculum focused on academic excellence and personal growth. Explore now!",
-  path: "/core-curriculum",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/core-curriculum");
+}
 
 export default function Layout({ children }) {
   return children;

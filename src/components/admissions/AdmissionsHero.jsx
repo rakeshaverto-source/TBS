@@ -66,7 +66,7 @@ export default function AdmissionsHero() {
               <span>Book a Campus Tour</span>
             </a>
             <a
-              href="#fees"
+              href="/fee-module"
               className="group inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-sm transition-all hover:-translate-y-0.5"
             >
               <span>View Transparent Fees</span>

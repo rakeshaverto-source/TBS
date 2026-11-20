@@ -3,15 +3,13 @@ import InfoHero from "@/components/info/InfoHero";
 import CampusCards from "@/components/info/CampusCards";
 import ContactForm from "@/components/info/ContactForm";
 import { CAMPUSES, SOCIALS } from "@/data/schoolInfoData";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/server/seo";
 import { JsonLd, schoolJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Best CBSE Schools in Panchkula - Contact Us",
-  description:
-    "Reach out to The Bharat School, one of the top CBSE schools in Panchkula. Contact us for admissions, inquiries, or any educational services.",
-  path: "/contact-us",
-});
+// Meta title / description are editable in the admin ("SEO (Meta Tags)")
+export function generateMetadata() {
+  return seoMetadata("/contact-us");
+}
 
 const tbs = CAMPUSES[0];
 

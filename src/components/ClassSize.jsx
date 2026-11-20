@@ -111,17 +111,6 @@ export default function ClassSize() {
             <p className="text-xl md:text-2xl text-gray-400/90 leading-relaxed font-medium">
               Right now, these classes have real seats left for this session. It's not a marketing line, simply the number we commit to.
             </p>
-
-            <div className="pt-4 flex items-center gap-6">
-              <button className="group relative px-8 md:px-10 py-4 md:py-5 bg-white text-gray-900 rounded-full font-black text-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.3)]">
-                <span className="relative z-10 flex items-center gap-3">
-                  Check Availability
-                  <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </span>
-              </button>
-            </div>
           </motion.div>
 
         </div>
