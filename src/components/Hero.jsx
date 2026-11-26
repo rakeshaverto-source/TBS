@@ -78,8 +78,8 @@ const ANIMATION = {
 };
 
 export default function Hero() {
-  // fetch the poster early and first, since it is the first thing seen on the page
-  preload('/hero-poster.webp', { as: 'image', fetchPriority: 'high' });
+  preload('/hero-poster-1280.webp', { as: 'image', fetchPriority: 'high' });
+  const videoRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
   // The video is only attached once the page has loaded, so on slow phones it doesn't
   // compete with the poster and the rest of the page for bandwidth.
@@ -97,7 +97,6 @@ export default function Hero() {
     video.play().catch(() => {}); // autoplay can be blocked (e.g. data saver); the poster stays
   }, [videoOn]);
   const [activeCard, setActiveCard] = useState(0);
-  const videoRef = useRef(null);
 
   // Swipe handling states
   const [touchStart, setTouchStart] = useState(null);
@@ -152,8 +151,10 @@ export default function Hero() {
         className="relative sm:absolute inset-0 z-0 overflow-hidden bg-black h-[80vh] sm:h-[85vh] sm:min-h-150 w-full"
         aria-hidden="true"
       >
-        {/* The poster (first frame, 40 KB) shows at once and is the page's Largest Contentful Paint;
-            phones get a smaller video (0.6 MB) than desktops (1.4 MB) */}
+        {/* The poster (the video's first frame, 54 KB, preloaded at high priority) shows at once and
+            is the page's Largest Contentful Paint. Keep it on the <video> itself: a separate <img>
+            under a fading-in video makes Chrome count the later video paint as the LCP on phones.
+            Phones get a smaller video (0.6 MB) than desktops (1.4 MB). */}
         <video
           ref={videoRef}
           autoPlay
@@ -161,7 +162,7 @@ export default function Hero() {
           muted
           playsInline
           preload="metadata"
-          poster="/hero-poster.webp"
+          poster="/hero-poster-1280.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           {videoOn && <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />}
