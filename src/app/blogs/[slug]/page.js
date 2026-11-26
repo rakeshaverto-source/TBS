@@ -37,20 +37,26 @@ export async function generateMetadata({ params }) {
   const global = await getSeoGlobal(section);
   // the SEO section's entry for this post wins field by field over the post's own SEO
   const seo = resolveSeo(section[path], blogSeoDefaults(post));
-  return pageMetadata({
-    ...seo,
-    path,
-    image: seo.image || global.defaultImage,
-    imageAlt: post.coverAlt || post.title,
-    siteName: global.siteName,
-    type: "article",
-    extraOpenGraph: {
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      section: post.category,
-      tags: post.tags,
-    },
-  });
+  const author = post.author?.name || "The Bharat School";
+  return {
+    ...pageMetadata({
+      ...seo,
+      path,
+      image: seo.image || global.defaultImage,
+      imageAlt: post.coverAlt || post.title,
+      siteName: global.siteName,
+      type: "article",
+      extraOpenGraph: {
+        publishedTime: post.publishedAt,
+        modifiedTime: post.updatedAt,
+        section: post.category,
+        tags: post.tags,
+        authors: [author],
+      },
+    }),
+    authors: [{ name: author }],
+    publisher: "The Bharat School",
+  };
 }
 
 function jsonLd(post, seo) {
@@ -193,14 +199,14 @@ export default async function BlogPostPage({ params }) {
         <div className="space-y-6 lg:sticky lg:top-28">
           {toc.length > 1 && (
             <SidebarCard title="In this article">
-              <ol className="space-y-2 text-sm">
-                {toc.map((h, i) => (
-                  <li key={h.id} className="flex gap-2">
-                    <span className="text-xs font-bold text-[#e1251b] mt-0.5 w-5 shrink-0">{i + 1}.</span>
+              <ul className="space-y-2 text-sm">
+                {toc.map((h) => (
+                  <li key={h.id} className="flex gap-2.5">
+                    <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#e1251b]" />
                     <a href={`#${h.id}`} className="text-slate-700 hover:text-[#1e3a8a] leading-snug">{h.text}</a>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </SidebarCard>
           )}
 

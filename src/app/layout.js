@@ -24,6 +24,9 @@ export async function generateMetadata() {
     title: "Best CBSE Schools in Panchkula - The Bharat School",
     description:
       "The Bharat School, Sector 12, Panchkula: a CBSE senior secondary school with Tinkerbelle, its junior branch in Sector 8.",
+    // <meta name="author"> and <meta name="publisher"> on every page (pages can override authors)
+    authors: [{ name: "The Bharat School", url: "/" }],
+    publisher: "The Bharat School",
     verification: {
       ...(googleVerification ? { google: googleVerification } : {}),
       ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),

@@ -1,5 +1,37 @@
 [
  {
+  "id": "why-parents-prefer-cbse-schools-in-panchkula-for-quality-education",
+  "slug": "why-parents-prefer-cbse-schools-in-panchkula-for-quality-education",
+  "title": "Why Parents Prefer CBSE Schools in Panchkula for Quality Education",
+  "category": "Choosing a School",
+  "author": {
+   "name": "The Bharat School",
+   "role": "Editorial Team",
+   "avatar": "/logo.png"
+  },
+  "date": "November 23, 2026",
+  "publishedAt": "2026-11-23T09:29:05Z",
+  "updatedAt": "2026-11-23T09:43:54Z",
+  "readTime": "4 min read",
+  "featured": true,
+  "coverImage": "https://res.cloudinary.com/crunbho7/image/upload/v1794310728/tbs-website/blogs/img_8632-1-scaled-b2e34a.jpg",
+  "coverAlt": "CBSE School",
+  "excerpt": "Explore 7 key benefits of CBSE education and learn why parents prefer CBSE schools in Panchkula for academic excellence and overall student growth.",
+  "tags": [
+   "best CBSE school in Panchkula",
+   "CBSE Education Benefits",
+   "CBSE school in Panchkula",
+   "CBSE schools in Panchkula",
+   "top CBSE school in Panchkula"
+  ],
+  "seo": {
+   "title": "7 Benefits of CBSE Education for Students and Parents",
+   "description": "Explore 7 key benefits of CBSE education and learn why parents prefer CBSE schools in Panchkula for academic excellence and overall student growth.",
+   "ogImage": "https://res.cloudinary.com/crunbho7/image/upload/v1794310728/tbs-website/blogs/img_8632-1-scaled-b2e34a.jpg",
+   "noindex": false
+  }
+ },
+ {
   "id": "how-debates-and-group-discussions-improve-communication-skills",
   "slug": "how-debates-and-group-discussions-improve-communication-skills",
   "title": "How Debate and Group Discussions Improve Students’ Communication Skills",
@@ -13,7 +45,7 @@
   "publishedAt": "2026-11-17T13:05:17Z",
   "updatedAt": "2026-11-17T13:10:20Z",
   "readTime": "6 min read",
-  "featured": true,
+  "featured": false,
   "coverImage": "https://res.cloudinary.com/crunbho7/image/upload/v1794310694/tbs-website/blogs/2025-09-09-e18286.webp",
   "coverAlt": "Communication Skills in Students",
   "excerpt": "Discover how debates and group discussions improve students' communication skills, confidence, critical thinking and overall development at school.",
@@ -2554,7 +2586,7 @@
   "date": "December 6, 2024",
   "publishedAt": "2024-12-06T05:27:25Z",
   "updatedAt": "2024-12-06T07:33:50Z",
-  "readTime": "1 min read",
+  "readTime": "4 min read",
   "featured": false,
   "coverImage": "https://res.cloudinary.com/crunbho7/image/upload/v1794310782/tbs-website/blogs/space-1-28482b.jpg",
   "coverAlt": "Space Exploration and Astronomy: Discovering the Universe",
