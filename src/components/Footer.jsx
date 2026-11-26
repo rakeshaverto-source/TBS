@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="lg:col-span-1 flex flex-col items-start">
             <Link href="/" className="mb-5 inline-block rounded-lg bg-white px-3 py-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/tbs-logo.png" alt={site.name || "The Bharat School"} width={2028} height={444} className="h-12 w-auto" loading="lazy" />
+              <img src="/tbs-logo.webp" alt={site.name || "The Bharat School"} width={2028} height={444} className="h-12 w-auto" loading="lazy" />
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 mb-6">
               {site.footerAbout}

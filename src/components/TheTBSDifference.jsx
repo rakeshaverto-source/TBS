@@ -125,7 +125,7 @@ export default function TheTBSDifference() {
 
                 {/* Image */}
                 <div className={`w-full lg:w-1/2 ${activeTab.fullImage ? "" : "h-75 md:h-100"}`}>
-                  <img
+                  <img loading="lazy"
                     src={activeTab.image}
                     alt={activeTab.heading}
                     className={`w-full shadow-lg ${activeTab.fullImage ? "h-auto" : "h-full object-cover"}`}

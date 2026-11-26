@@ -134,7 +134,7 @@ export default function Navbar() {
               {/* School Logo */}
               <div className={`shrink-0 rounded-lg bg-white transition-all duration-300 ${scrolled ? "px-1 py-0.5" : "px-2 py-1 shadow-md group-hover:shadow-lg"}`}>
                 <Image
-                  src="/tbs-logo.png"
+                  src="/tbs-logo.webp"
                   alt="The Bharat School - School for the global child, Affiliated with CBSE"
                   width={2028}
                   height={444}

@@ -13,7 +13,7 @@ const ASSURANCES = [
 export default function AdmissionsHero() {
   return (
     <section className="relative pt-32 pb-28 md:pt-40 md:pb-36 bg-[#070e20] text-white overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center opacity-25 scale-110 blur-sm" style={{ backgroundImage: "url('/campus-hero.png')" }} />
+      <div className="absolute inset-0 bg-cover bg-center opacity-25 scale-110 blur-sm" style={{ backgroundImage: "url('/campus-hero.webp')" }} />
       <div className="absolute inset-0 bg-gradient-to-br from-[#070e20]/95 via-[#0a1530]/85 to-[#1e3a8a]/70" />
 
       {/* Animated Blobs */}

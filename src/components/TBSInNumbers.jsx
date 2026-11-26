@@ -55,7 +55,7 @@ const CardBlock = ({ block }) => {
         <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-[#e1251b]/20 blur-2xl" aria-hidden="true" />
 
         {/* Full image - never cropped */}
-        <img
+        <img loading="lazy"
           src={imageUrl}
           alt=""
           className="relative z-10 max-w-full max-h-full object-contain rounded-xl ring-2 ring-white/70 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:-translate-y-1"

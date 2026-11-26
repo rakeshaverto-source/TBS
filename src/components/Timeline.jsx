@@ -116,10 +116,10 @@ export default function Timeline() {
                       <div className="relative p-2 bg-white rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-white/60 transition-all duration-500 group-hover:shadow-[0_20px_50px_-15px_rgba(30,58,138,0.2)] overflow-hidden h-34 flex items-center justify-center">
                          {/* Blurred Background Layer */}
                          <div className="absolute inset-0 bg-slate-50 overflow-hidden rounded-2xl">
-                           <img src={item.image} alt="" className="w-full h-full object-cover blur-xl scale-110 opacity-60" />
+                           <img loading="lazy" src={item.image} alt="" className="w-full h-full object-cover blur-xl scale-110 opacity-60" />
                          </div>
                          {/* Foreground Contained Image */}
-                         <img src={item.image} alt={`Timeline ${item.year}`} className={`relative z-10 w-full h-full drop-shadow-md rounded-lg ${item.fit === "cover" ? "object-cover" : "object-contain"}`} />
+                         <img loading="lazy" src={item.image} alt={`Timeline ${item.year}`} className={`relative z-10 w-full h-full drop-shadow-md rounded-lg ${item.fit === "cover" ? "object-cover" : "object-contain"}`} />
                       </div>
                     </div>
                   )}
@@ -160,10 +160,10 @@ export default function Timeline() {
                   <div className="mt-6 bg-white p-2 rounded-3xl shadow-lg border border-white/60 transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-1 relative overflow-hidden h-50 flex items-center justify-center">
                      {/* Blurred Background Layer */}
                      <div className="absolute inset-0 bg-slate-50 overflow-hidden rounded-3xl">
-                       <img src={item.image} alt="" className="w-full h-full object-cover blur-xl scale-110 opacity-60" />
+                       <img loading="lazy" src={item.image} alt="" className="w-full h-full object-cover blur-xl scale-110 opacity-60" />
                      </div>
                      {/* Foreground Contained Image */}
-                     <img src={item.image} alt={`Timeline ${item.year}`} className={`relative z-10 w-full h-full drop-shadow-md rounded-xl ${item.fit === "cover" ? "object-cover" : "object-contain"}`} />
+                     <img loading="lazy" src={item.image} alt={`Timeline ${item.year}`} className={`relative z-10 w-full h-full drop-shadow-md rounded-xl ${item.fit === "cover" ? "object-cover" : "object-contain"}`} />
                   </div>
                 )}
               </div>

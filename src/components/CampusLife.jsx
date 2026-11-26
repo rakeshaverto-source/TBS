@@ -55,7 +55,7 @@ export default function CampusLife() {
             className="lg:col-span-6 h-[250px] md:h-[350px] lg:h-[480px] rounded-3xl relative overflow-hidden group shadow-lg"
           >
             {/* Actual Image Background */}
-            <img 
+            <img loading="lazy"
               src="/Primary classroom.webp" 
               alt="Primary Classroom" 
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
@@ -85,8 +85,8 @@ export default function CampusLife() {
               className="rounded-3xl relative overflow-hidden group shadow-lg"
             >
               {/* Actual Image Background */}
-              <img 
-                src="/Smart classroom.png" 
+              <img loading="lazy"
+                src="/Smart-classroom.webp" 
                 alt="Smart Classroom" 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />
@@ -112,7 +112,7 @@ export default function CampusLife() {
                 style={{ backgroundImage: "url('/assembly-cultural-day.webp')" }}
                 aria-hidden="true"
               />
-              <img
+              <img loading="lazy"
                 src="/assembly-cultural-day.webp"
                 alt="Three students with their books"
                 className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
@@ -134,7 +134,7 @@ export default function CampusLife() {
               className="rounded-3xl relative overflow-hidden group shadow-lg"
             >
               {/* Actual Image Background */}
-              <img 
+              <img loading="lazy"
                 src="/sports-ground-activity.webp" 
                 alt="Sports ground activity" 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
@@ -156,8 +156,8 @@ export default function CampusLife() {
               className="rounded-3xl relative overflow-hidden group shadow-lg"
             >
               {/* Actual Image Background */}
-              <img 
-                src="/Transport.png" 
+              <img loading="lazy"
+                src="/Transport.webp" 
                 alt="Transport / GPS bus" 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />

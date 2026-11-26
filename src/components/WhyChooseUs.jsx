@@ -47,7 +47,7 @@ const STATS = [
   { icon: Network, to: 1000, suffix: "+", label: "Alumni Network", tint: "bg-emerald-50 text-emerald-600" },
 ];
 
-const PHOTO = "/WHY%20CHOOSE%20TBS.png";
+const PHOTO = "/WHY-CHOOSE-TBS.webp";
 
 export default function WhyChooseUs() {
   return (

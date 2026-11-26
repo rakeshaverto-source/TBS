@@ -166,10 +166,9 @@ export default function TBSJourney() {
                   {/* Toddler Cutout Image */}
                   <div className="relative w-56 h-56 z-10 transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-2 flex items-end justify-center">
                     <Image
-                      src="/Tinkkerbell.png"
+                      src="/Tinkkerbell.webp"
                       alt="Tinkerbelle Preschool Child"
                       fill
-                      priority
                       unoptimized
                       className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(0,0,0,0.18)]"
                       sizes="(max-width: 768px) 100vw, 30vw"
@@ -239,10 +238,9 @@ export default function TBSJourney() {
                   {/* Actual Senior Student Cutout Image (Thebhart.png) */}
                   <div className="relative w-64 h-64 z-10 transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-2 flex items-end justify-center">
                     <Image
-                      src="/Thebhart.png"
+                      src="/Thebhart.webp"
                       alt="The Bharat School Student"
                       fill
-                      priority
                       unoptimized
                       className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(0,0,0,0.18)]"
                       sizes="(max-width: 768px) 100vw, 30vw"
@@ -315,10 +313,9 @@ export default function TBSJourney() {
                   {/* Graduate Cutout Image (TBS Alumni.png) */}
                   <div className="relative w-56 h-60 z-10 transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-2 flex items-end justify-center">
                     <Image
-                      src="/TBSAlumniMen.png"
+                      src="/TBSAlumniMen.webp"
                       alt="TBS Alumni Graduate"
                       fill
-                      priority
                       unoptimized
                       className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(0,0,0,0.18)]"
                       sizes="(max-width: 768px) 100vw, 30vw"

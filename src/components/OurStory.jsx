@@ -136,7 +136,7 @@ export default function OurStory() {
                 {/* Image Container - 4:3 trims the sides of the 3:2 photo, plus a slight zoom */}
                 <div className="relative w-full aspect-[4/3] rounded-tr-[60px] md:rounded-tr-[90px] rounded-bl-[60px] md:rounded-bl-[90px] rounded-tl-3xl rounded-br-3xl overflow-hidden shadow-2xl z-10 bg-[#1e3a8a]">
                   <div className="absolute inset-0 bg-linear-to-tr from-[#1e3a8a]/40 via-transparent to-transparent z-10 pointer-events-none mix-blend-multiply"></div>
-                  <img
+                  <img loading="lazy"
                     src="/our-philosophy.webp"
                     alt="The Bharat School students performing with the Indian flag at Reflections in Verse 2025"
                     className="w-full h-full object-cover scale-110"
