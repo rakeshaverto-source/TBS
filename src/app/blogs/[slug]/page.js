@@ -212,7 +212,7 @@ export default async function BlogPostPage({ params }) {
 
           {/* Admissions call-to-action */}
           <div className="rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#0f1d4a] p-6 text-white shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-wider text-yellow-300 mb-2">Admissions Open 2026–27</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-yellow-300 mb-2">Admissions Open 2027–28</p>
             <p className="text-lg font-black leading-snug mb-2">Give your child the TBS advantage</p>
             <p className="text-sm text-slate-300 mb-5">Visit our Panchkula campus or talk to our admissions team.</p>
             <div className="flex flex-col gap-2">

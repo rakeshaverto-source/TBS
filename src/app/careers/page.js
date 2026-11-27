@@ -50,7 +50,7 @@ export default function CareersPage() {
     facultyBanner = {},
     resume = {},
   } = useContent("careers");
-  const careersEmail = resume.email || "careers@thebharatschool.com";
+  const careersEmail = resume.email || "contact@thebharatschool.com";
   // closed jobs stay in the admin but are not shown here
   const activeOpenings = openings.filter((r) => !r.closed);
   const [selectedRoleForModal, setSelectedRoleForModal] = useState(null);

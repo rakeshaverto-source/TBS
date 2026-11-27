@@ -97,12 +97,10 @@ export const careersPage = {
     eyebrow: "Teaching Faculty Pool",
     title: "Educators from Pre-Primary to Class 12",
     text: "Even if your exact subject isn't listed above, if you have real command of your discipline and genuine warmth with children, we want to hear from you.",
-    buttonLabel: "Send Resume Directly",
-    buttonLink: "mailto:careers@thebharatschool.com?subject=Faculty%20Application%20-%20The%20Bharat%20School",
   },
   resume: {
     title: "Send your resume to:",
-    email: "careers@thebharatschool.com",
+    email: "contact@thebharatschool.com",
     note: "Attach your updated CV and include the position you are applying for in the subject line.",
   },
 };
