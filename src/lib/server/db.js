@@ -33,3 +33,9 @@ export async function contentCollection() {
 export async function submissionsCollection() {
   return (await getDb()).collection("submissions");
 }
+
+// settings: { _id: "notifications", enabled, recipients: [emails], updatedAt }
+// Admin-only; kept out of "content" because that collection is publicly readable.
+export async function settingsCollection() {
+  return (await getDb()).collection("settings");
+}

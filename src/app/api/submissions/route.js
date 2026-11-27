@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { submissionsCollection } from "@/lib/server/db";
 import { handle, requireAdmin } from "@/lib/server/auth";
 import { SUBMISSION_TYPES } from "@/lib/content/types";
+import { notifySubmission } from "@/lib/server/mailer";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,8 @@ export const POST = handle(async (request) => {
     ...cleanFields(fields),
   };
   await (await submissionsCollection()).insertOne(doc);
+  // Email the admin-chosen recipients. Errors are logged, never shown to the visitor.
+  await notifySubmission(doc);
   return NextResponse.json({ id: doc._id }, { status: 201 });
 });
 

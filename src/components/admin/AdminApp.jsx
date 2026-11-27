@@ -4,13 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Braces, CheckCircle2, Download, ExternalLink, FileText, Inbox, LayoutDashboard, Lock, LogOut,
-  DatabaseZap, Loader2, Menu, Plus, RotateCcw, Save, Trash2, Upload, X,
+  DatabaseZap, Loader2, Mail, Menu, Plus, RotateCcw, Save, Trash2, Upload, X,
 } from "lucide-react";
 import { SECTION_LAYOUTS } from "@/lib/content/achievementSections";
 import FieldEditor from "./FieldEditor";
 import SeoEditor from "./SeoEditor";
 import BlogManager from "./BlogManager";
 import JobManager from "./JobManager";
+import EmailSettings from "./EmailSettings";
 import { DEFAULT_CONTENT, SECTIONS } from "@/lib/content/defaults";
 import {
   SUBMISSION_TYPES, adminLogin, adminLogout, checkAdminSession, clearLegacyLocalData, deleteSubmission,
@@ -263,7 +264,7 @@ function SubmissionsView({ type }) {
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="flex-1">
           <h1 className="text-xl font-black text-slate-900">{label}</h1>
-          <p className="text-xs text-slate-500">{rows.length} entries · website forms se aaye</p>
+          <p className="text-xs text-slate-500">{rows.length} entries from the website forms</p>
         </div>
         {rows.length > 0 && (
           <button onClick={() => download(`${type}.csv`, toCSV(rows), "text/csv")} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
@@ -464,6 +465,7 @@ export default function AdminApp() {
       { title: null, items: [{ key: "dashboard", label: "Dashboard", icon: LayoutDashboard }] },
       { title: "Content", items: SECTIONS.map((s) => ({ key: s.key, label: s.label, icon: FileText })) },
       { title: "Form submissions", items: Object.entries(SUBMISSION_TYPES).map(([k, label]) => ({ key: `sub:${k}`, label, icon: Inbox })) },
+      { title: "Settings", items: [{ key: "emailSettings", label: "Email Notifications", icon: Mail }] },
     ],
     []
   );
@@ -535,6 +537,7 @@ export default function AdminApp() {
         <main className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
           {view === "dashboard" && <Dashboard go={go} />}
           {view.startsWith("sub:") && <SubmissionsView type={view.slice(4)} />}
+          {view === "emailSettings" && <EmailSettings onDirtyChange={setDirty} />}
           {view === "blogs" && (
             <BlogManager onDirtyChange={setDirty} renderAdvanced={() => <SectionEditor key="blogs" section="blogs" onDirtyChange={setDirty} />} />
           )}
