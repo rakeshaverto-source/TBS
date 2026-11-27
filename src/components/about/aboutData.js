@@ -30,7 +30,7 @@ export const aboutData = {
     {
       role: "Chief Patron",
       name: "Dr. K. K. Khandelwal, I.A.S (Retired)",
-      image: "/About/Dr. K. K. Khandelwal, I.A.S (Retired).webp",
+      image: "/About/dr-kk-khandelwal.webp",
       message:
         "As schools of the 21st century turn from brick and mortar into nerve centers with walls that are porous and transparent, they must connect teachers and students to the wealth of knowledge that exists in the world. Today, India is poised as a global leader in many spheres and the need of the hour regarding education in schools is how to heighten professionalism on one hand while enhancing competency on the other.",
     },
