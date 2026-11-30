@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { cdnImage } from "@/lib/cloudinary";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -120,7 +121,8 @@ export default function BlogsPage() {
               {/* Image Side */}
               <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto min-h-[320px] overflow-hidden group">
                 <Image
-                  src={featuredPost.coverImage}
+                  src={cdnImage(featuredPost.coverImage, 1000)}
+                  priority
                   alt={featuredPost.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -164,7 +166,7 @@ export default function BlogsPage() {
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full relative overflow-hidden ring-2 ring-red-100 shrink-0">
                       <Image
-                        src={featuredPost.author.avatar}
+                        src={cdnImage(featuredPost.author.avatar, 96)}
                         alt={featuredPost.author.name}
                         fill
                         className="object-cover"
@@ -249,7 +251,7 @@ export default function BlogsPage() {
                 {/* Thumbnail Image */}
                 <div className="relative h-52 w-full overflow-hidden bg-slate-100">
                   <Image
-                    src={blog.coverImage}
+                    src={cdnImage(blog.coverImage, 640)}
                     alt={blog.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
@@ -296,7 +298,7 @@ export default function BlogsPage() {
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full relative overflow-hidden bg-slate-100">
                         <Image
-                          src={blog.author.avatar}
+                          src={cdnImage(blog.author.avatar, 96)}
                           alt={blog.author.name}
                           fill
                           className="object-cover"

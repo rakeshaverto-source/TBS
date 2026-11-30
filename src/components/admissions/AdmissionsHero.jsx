@@ -31,7 +31,7 @@ export default function AdmissionsHero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
         {/* Text */}
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
+          initial={{ x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           className="lg:col-span-7"
@@ -90,7 +90,7 @@ export default function AdmissionsHero() {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 + i * 0.15 }}
                   className="flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-white/10"
@@ -110,7 +110,7 @@ export default function AdmissionsHero() {
 
         {/* Photo + Assurance Cards */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
+          initial={{ scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2 }}
           className="lg:col-span-5 relative"

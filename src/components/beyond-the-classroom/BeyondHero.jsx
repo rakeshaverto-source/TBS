@@ -25,7 +25,7 @@ export default function BeyondHero() {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
         {/* Breadcrumb */}
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-center gap-2 text-xs md:text-sm text-slate-500 mb-6"
         >
@@ -37,7 +37,7 @@ export default function BeyondHero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="flex flex-col items-center w-full"

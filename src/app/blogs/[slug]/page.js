@@ -7,6 +7,7 @@ import { normalizeSlug, sanitizeHtml } from "@/lib/blogUtils";
 import { SITE_URL, getSectionContent } from "@/lib/server/content";
 import { getSeoGlobal, getSeoSection, resolveSeo } from "@/lib/server/seo";
 import { blogSeoDefaults, pageMetadata } from "@/lib/seo";
+import { cdnImage, cdnSrcSet } from "@/lib/cloudinary";
 
 // Pages are built ahead of time and refreshed from the database every 5 minutes,
 // so edits made in the admin panel show up without a redeploy.
@@ -170,7 +171,10 @@ export default async function BlogPostPage({ params }) {
         {post.coverImage && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={post.coverImage}
+            src={cdnImage(post.coverImage, 1200)}
+            srcSet={cdnSrcSet(post.coverImage, [480, 800, 1200])}
+            sizes="(min-width: 1024px) 800px, 100vw"
+            fetchPriority="high"
             alt={post.coverAlt || post.title}
             className="w-full aspect-[16/9] object-cover rounded-3xl shadow-xl mb-10 bg-slate-100"
           />
@@ -231,7 +235,7 @@ export default async function BlogPostPage({ params }) {
                 <li key={r.slug}>
                   <Link href={`/blogs/${r.slug}`} className="group flex gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.coverImage} alt="" loading="lazy" className="w-20 h-14 shrink-0 rounded-lg object-cover bg-slate-100" />
+                    <img src={cdnImage(r.coverImage, 160)} alt="" loading="lazy" className="w-20 h-14 shrink-0 rounded-lg object-cover bg-slate-100" />
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-slate-800 leading-snug line-clamp-2 group-hover:text-[#1e3a8a]">{r.title}</span>
                       <span className="block mt-1 text-xs text-slate-500">{r.date}</span>
@@ -275,7 +279,7 @@ export default async function BlogPostPage({ params }) {
                   className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.coverImage} alt={r.coverAlt || r.title} loading="lazy" className="w-full aspect-[16/9] object-cover bg-slate-100" />
+                  <img src={cdnImage(r.coverImage, 640)} alt={r.coverAlt || r.title} loading="lazy" className="w-full aspect-[16/9] object-cover bg-slate-100" />
                   <div className="p-5">
                     <p className="text-xs text-slate-500 mb-2">{r.date}</p>
                     <h3 className="font-bold text-slate-900 leading-snug group-hover:text-[#1e3a8a] transition-colors">{r.title}</h3>

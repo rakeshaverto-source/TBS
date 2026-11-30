@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { preload } from "react-dom";
 
 export default function AboutHero() {
+  // The photo is a CSS background, which the browser finds late; preloading it lets it
+  // start downloading with the HTML so it does not delay the Largest Contentful Paint.
+  preload("/school-building.webp", { as: "image", fetchPriority: "high" });
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white overflow-hidden">
       {/* Background Image with Overlay */}

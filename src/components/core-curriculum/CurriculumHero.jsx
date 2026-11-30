@@ -33,7 +33,7 @@ export default function CurriculumHero({ heroData, onJumpToBooks, booklistSessio
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center gap-2 text-xs md:text-sm text-slate-500 mb-8"
         >
@@ -47,7 +47,7 @@ export default function CurriculumHero({ heroData, onJumpToBooks, booklistSessio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Text */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 flex flex-col items-start"
@@ -109,7 +109,7 @@ export default function CurriculumHero({ heroData, onJumpToBooks, booklistSessio
 
           {/* Right Visual Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-5 relative"

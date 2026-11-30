@@ -110,7 +110,7 @@ export function BeyondHero({ hero, collage = [] }) {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         {/* Text */}
-        <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+        <motion.div initial={{ x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
           <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300 mb-6">
             <Link href="/" className="hover:text-yellow-400 transition-colors">
               Home
@@ -131,7 +131,7 @@ export function BeyondHero({ hero, collage = [] }) {
         {/* Polaroid Collage */}
         {collage.length >= 3 && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.2 }}
             className="relative h-[340px] sm:h-[440px]"
