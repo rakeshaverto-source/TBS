@@ -16,6 +16,9 @@ export default function AboutIntro({ intro, mentors }) {
             <h3 className="text-3xl sm:text-5xl font-black text-[#1e3a8a] tracking-tight mb-6">
               {intro.title}
             </h3>
+            {intro.lead && (
+              <p className="text-[#1e3a8a] font-semibold leading-relaxed text-base sm:text-lg mb-4">{intro.lead}</p>
+            )}
             <p className="text-slate-600 leading-relaxed text-base sm:text-lg mb-8">{intro.text}</p>
             <Link
               href="/contact-us"
